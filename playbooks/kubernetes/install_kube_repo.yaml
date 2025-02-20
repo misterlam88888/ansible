@@ -1,0 +1,11 @@
+---
+- hosts: kube2_cpe
+  become: yes
+  tasks:
+    - name: Add repository
+      ansible.builtin.dnf_repository:
+        name: epel
+        description: kubernetes-repo
+        baseurl: https://pkgs.k8s.io/core:/stable:/v1.30/rpm/
+        gpgkey: https://pkgs.k8s.io/core:/stable:/v1.30/rpm/repodata/repomd.xml.key
+

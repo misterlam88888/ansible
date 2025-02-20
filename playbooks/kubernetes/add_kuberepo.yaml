@@ -1,0 +1,10 @@
+- hosts: kube2_cpe
+  become: yes
+  tasks:		
+    - name: Copy file with owner and permissions
+      ansible.builtin.copy:
+        src: /home/ansibleserver/ansible/files/kuberepo.txt
+        dest: /etc/yum.repos.d/kubernetes.repo
+        owner: root
+        group: root
+        mode: '0644'
