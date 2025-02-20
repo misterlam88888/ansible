@@ -6,3 +6,5 @@ gpgcheck=1
 gpgkey=https://pkgs.k8s.io/core:/stable:/v1.30/rpm/repodata/repomd.xml.key
 ##exclude=kubelet kubeadm kubectl cri-tools kubernetes-cni
 
+[containerd]
+dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
