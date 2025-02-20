@@ -1,0 +1,7 @@
+- hosts: kube2_cpe
+  become: yes
+  tasks:		
+  - name: Put SELinux in permissive mode, logging actions that would be blocked.
+    ansible.posix.selinux:
+      policy: targeted
+      state: permissive

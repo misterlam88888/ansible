@@ -1,0 +1,12 @@
+- hosts: kube2_cpe
+  become: yes
+  tasks:		
+    - name: Copy kernel module list
+      ansible.builtin.copy:
+        src: /home/ansibleserver/ansible/files/k8s.conf
+        dest: /etc/modules-load.d/k8s.conf
+        owner: root
+        group: root
+        mode: '0644'
+
+        
