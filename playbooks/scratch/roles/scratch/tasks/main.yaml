@@ -1,11 +1,14 @@
 - set_fact: 
-    B: "{{ ' -p ' ~ migration_time if A is regex('^\\d{1,8}$') else '' }}"
-  vars:
-    A: 20220127
-    migration_time: 2022-01-27
+    SN_OCTET: "{{ '18' if location == 'TX' else '238' if location == 'BK238' else '2' if location == 'HOME' }}"
+    deploy_vsphere_datastore: "{{ 'TX-DS1' if location == 'TX' else 'BK238-SAS' if location == 'BK238' else '362SNA-DS1' if location == '362SNA-base' }}"
+
+- set_fact: 
+    HOST_IP: '192.168.{{SN_OCTET}}.{{octet}}'
+    GW_IP: '192.168.{{SN_OCTET}}.254'
+
 
 - debug:
-    var: B
+    msg: '{{location}} - {{SN_OCTET}} - {{inventory_hostname}} - {{HOST_IP}} - {{GW_IP}}'
 
 
 
