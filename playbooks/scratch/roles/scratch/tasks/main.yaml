@@ -1,6 +1,11 @@
-- hosts: all
-  gather_facts: false
-  vars_files:
-    - answerfile.yml
-  roles:
-     - scratch
+- set_fact: 
+    B: "{{ ' -p ' ~ migration_time if A is regex('^\\d{1,8}$') else '' }}"
+  vars:
+    A: 20220127
+    migration_time: 2022-01-27
+
+- debug:
+    var: B
+
+
+
