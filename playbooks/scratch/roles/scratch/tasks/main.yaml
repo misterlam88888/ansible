@@ -15,6 +15,11 @@
     HOST_IP: '192.168.{{SN_OCTET}}.{{octet}}'
     GW_IP: '192.168.{{SN_OCTET}}.254'
 
+- name: actually home gateway is different!
+  set_fact: 
+    GW_IP: '192.168.{{SN_OCTET}}.253'
+  when: 'location=="HOME" '  
+
 - name: set default DNS servers
   set_fact:
     dns_servers1:
