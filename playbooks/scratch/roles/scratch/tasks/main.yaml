@@ -19,7 +19,7 @@
 - name: actually home gateway is different!
   set_fact: 
     GW_IP: '192.168.{{SN_OCTET}}.253'
-  when: 'location=="HOME" '  
+  when: 'location=="HOME"'  
 
 - name: set default DNS servers
   set_fact:
@@ -36,10 +36,10 @@
 
 - name: set BK/BK-DEV DNS servers
   set_fact:
-    dns_servers1:
-        - '192.168.238.85'
-        - '192.168.18.85'
-        - '8.8.8.8'
+    dns_servers1: "['192.168.238.85', '192.168.18.85', '8.8.8.8']"
+        # - '192.168.238.85'
+        # - '192.168.18.85'
+        # - '8.8.8.8'
   when: 'location=="BK238" or location=="BK-DEV"'
 
 - name: set HOME/SNA-base DNS servers
