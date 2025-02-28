@@ -13,6 +13,10 @@ VMs:
             guest_notes: 'Master #3'
             octet: '58'
         some_crap:
-            location: 'nowhere'
-            guest_notes: 'What!'
+            location: 'TX-DEV'
+            guest_notes: 'Master #4'
             octet: '59'
+        some_crap2:
+            location: 'BK-DEV'
+            guest_notes: 'Master #5'
+            octet: '60'

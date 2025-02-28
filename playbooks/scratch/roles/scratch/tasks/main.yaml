@@ -1,14 +1,52 @@
-- set_fact: 
-    SN_OCTET: "{{ '18' if location == 'TX' else '238' if location == 'BK238' else '2' if location == 'HOME' }}"
-    deploy_vsphere_datastore: "{{ 'TX-DS1' if location == 'TX' else 'BK238-SAS' if location == 'BK238' else '362SNA-DS1' if location == '362SNA-base' }}"
+- name: derive network and datastore from location
+  set_fact: 
+    SN_OCTET: "{{ '18' if location == 'TX' 
+        else '17' if location ==  'TX-DEV'
+        else '238' if location == 'BK238' 
+        else '237' if location == 'BK-DEV' 
+        else '2' if location == 'HOME' }}"
+    deploy_vsphere_datastore: "{{ 'TX-DS1' if location == 'TX' or location == 'TX-DEV' 
+        else 'BK238-SAS' if location == 'BK238' or location == 'BK-DEV' 
+        else '362SNA-DS1' if location == '362SNA-base' 
+        else 'HOME-DS' if location == 'HOME'}}"
 
-- set_fact: 
+- name: set IP/gateway
+  set_fact: 
     HOST_IP: '192.168.{{SN_OCTET}}.{{octet}}'
     GW_IP: '192.168.{{SN_OCTET}}.254'
 
+- name: set default DNS servers
+  set_fact:
+    dns_servers1:
+        - '4.2.2.2'
 
-- debug:
-    msg: '{{location}} - {{SN_OCTET}} - {{inventory_hostname}} - {{HOST_IP}} - {{GW_IP}}'
+- name: set TX/TX-DEV DNS servers
+  set_fact:
+    dns_servers1:
+        - '192.168.18.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+  when: 'location=="TX" or location=="TX-DEV"'  
 
+- name: set BK/BK-DEV DNS servers
+  set_fact:
+    dns_servers1:
+        - '192.168.238.85'
+        - '192.168.18.85'
+        - '8.8.8.8'
+  when: 'location=="BK238" or location=="BK-DEV"'
+
+- name: set HOME/SNA-base DNS servers
+  set_fact:
+    dns_servers1:
+        - '192.168.2.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+  when: 'location=="HOME"'
+
+- name: debug print
+  debug:
+    msg: '{{location}} - {{SN_OCTET}} - {{inventory_hostname}} - {{HOST_IP}} - {{GW_IP}} -
+     {{dns_servers1}}'
 
 
