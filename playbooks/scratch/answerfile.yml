@@ -3,10 +3,10 @@
 deploy_vsphere_host: 'vcsa01-z67.sddc.lab'
 deploy_vsphere_user: 'administrator@vsphere.local'
 deploy_vsphere_password: 'VMware1!'
-deploy_vsphere_datacenter: 'MGMT-Z67'
+#deploy_vsphere_datacenter: 'MGMT-Z67'
 deploy_vsphere_folder: '/ansible'
-deploy_vsphere_cluster: 'CL01-Z67'
-deploy_vsphere_resourcepool: 'RP01'
+#deploy_vsphere_cluster: 'CL01-Z67'
+#deploy_vsphere_resourcepool: 'RP01'
 
 # Guest
 # - Describes virtual machine common options

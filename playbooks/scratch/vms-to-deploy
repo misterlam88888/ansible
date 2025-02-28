@@ -1,3 +1,0 @@
-[prod-k8s-master]
-prod-k8s-master01 deploy_vsphere_datastore='vsanDatastore' location='TX' guest_notes='Master #2' deploy_vsphere_datastore='test' octet='56'
-prod-k8s-master02 deploy_vsphere_datastore='vsanDatastore' location='BK238' guest_notes='Master #2' deploy_vsphere_datastore='test' octet='56'
