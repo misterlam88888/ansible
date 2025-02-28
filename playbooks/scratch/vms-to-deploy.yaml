@@ -20,3 +20,7 @@ VMs:
             location: 'BK-DEV'
             guest_notes: 'Master #5'
             octet: '60'
+        some_crap3:
+            location: 'HOME'
+            guest_notes: 'hello harvey'
+            octet: '61'
