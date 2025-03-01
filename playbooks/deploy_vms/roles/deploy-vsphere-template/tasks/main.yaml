@@ -29,10 +29,10 @@
     username: '{{ deploy_vsphere_user }}'
     password: '{{ deploy_vsphere_password }}'
     validate_certs: no
+    folder: '{{ deploy_vsphere_folder }}'
     datacenter: '{{ deploy_vsphere_datacenter }}'
     # cluster: '{{ deploy_vsphere_cluster }}'
     #resource_pool: '{{ deploy_vsphere_resourcepool }}'
-    folder: '{{ deploy_vsphere_folder }}'
     name: '{{ inventory_hostname }}'
     state: poweredon
     # guest_id: '{{ guest_id }}'
