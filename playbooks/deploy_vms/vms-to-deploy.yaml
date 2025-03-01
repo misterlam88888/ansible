@@ -1,22 +1,28 @@
+# Valid locations are:
+# TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 VMs:
     hosts:
-        prod-k8s-master01:
+        prod-k8s-master01-TX:
             location: 'TX'
             guest_notes: 'Master #1'
             octet: '56'
-        prod-k8s-master02:
+        prod-k8s-master02-BK:
             location: 'BK238'
             guest_notes: 'Master #2'
             octet: '57'
-        prod-k8s-master03:
+        prod-k8s-master03-base:
             location: '362SNA-base'
             guest_notes: 'Master #3'
             octet: '58'
-        some_crap:
+        some_crap-TXDEV:
             location: 'TX-DEV'
             guest_notes: 'Master #4'
             octet: '59'
-        some_crap2:
+        some_crap2-BKDEV:
             location: 'BK-DEV'
             guest_notes: 'Master #5'
             octet: '60'
+        some_crap2-HOME:
+            location: 'HOME'
+            guest_notes: 'Master #5'
+            octet: '61'

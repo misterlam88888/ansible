@@ -2,7 +2,7 @@
 - name: derive network and datastore from location
   set_fact:
     deploy_vsphere_datastore: "{{ locations[location]['datastore'] }}"
-    HOST_IP: "192.168.{{ locations[location]['subnet_number:'] }}.{{octet}}"
+    HOST_IP: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
     GW_IP: "{{ locations[location]['gateway'] }}"
     dns_servers: "{{ locations[location]['dns_servers']  }}"
 
