@@ -1,0 +1,54 @@
+locations:
+  TX:
+    description: TEXAS
+    subnet_number: 18
+    datastore: TX-DS1
+    gateway: 192.168.18.254
+    dns_servers:
+        - '192.168.18.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+  TX-DEV:
+    description: TEXAS DEV
+    subnet_number: 17
+    datastore: TX-DS1
+    gateway: 192.168.18.254
+    dns_servers:
+        - '192.168.18.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+  BK238:
+    description: Brooklyn
+    subnet_number: 238
+    datastore: BK238-SAS
+    gateway: 192.168.238.254
+    dns_servers:
+        - '192.168.238.85'
+        - '192.168.18.85'
+        - '8.8.8.8'
+  BK-DEV:
+    description: Brooklyn DEV
+    subnet_number: 238
+    datastore: BK238-SAS
+    gateway: 192.168.238.254
+    dns_servers:
+        - '192.168.238.85'
+        - '192.168.18.85'
+        - '8.8.8.8'
+  362SNA-base:
+    description: 362 basement
+    subnet_number: 82
+    datastore: 362SNA-DS1
+    gateway: 192.168.82.254
+    dns_servers:
+        - '4.2.2.2'
+        - '8.8.8.8'
+  HOME:
+    description: HOME
+    subnet_number: 2
+    datastore: HOME-DS1
+    gateway: 192.168.2.253
+    dns_servers:
+        - '4.2.2.2'
+        - '8.8.8.8'
+        
