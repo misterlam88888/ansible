@@ -1,3 +1,5 @@
+# Valid locations are:
+# TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 VMs:
     hosts:
         prod-k8s-master01-TX:

@@ -1,0 +1,13 @@
+- name: derive network and datastore from location
+  set_fact:
+    SN_OCTET: "{{ locations[location]['octet'] }}"
+
+- name: debug print
+  # debug:
+  #   msg: '{{location}} - {{SN_OCTET}} - {{inventory_hostname}} - {{HOST_IP}} - {{GW_IP}} -
+  #    {{dns_servers1}} - {{deploy_vsphere_datastore}}'
+  # debug: APP_NAME: "{{ lookup('location', 'octet') | default(lookup('env', 'name'), true) | mandatory }}"
+
+  debug: 
+    # msg: "{{ locations }}"
+    msg: "{{ SN_OCTET }}"
