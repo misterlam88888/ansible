@@ -13,16 +13,14 @@
 - name: debug print
   debug:
     msg: "{{location}}
-
       {{inventory_hostname}}
 
       {{guest_custom_ip}}
-      
       {{guest_gateway}}
-
       {{dns_servers}}
-
-      {{deploy_vsphere_datastore}}"
+      {{deploy_vsphere_datastore}}
+      
+      {{deploy_vsphere_folder}}"
 
 #Deploy a VM from a template using Ansible 'vmware_guest' module
 - name: Deploy VM from template
