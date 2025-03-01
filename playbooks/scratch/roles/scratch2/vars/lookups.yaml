@@ -1,0 +1,48 @@
+locations:
+  TX:
+    octet: 18
+    datastore: TX-DS1
+    gateway: 192.168.18.254
+    dns_servers1:
+        - '192.168.18.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+  TX-DEV:
+    octet: 17
+    datastore: TX-DS1
+    gateway: 192.168.18.254
+    dns_servers1:
+        - '192.168.18.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+  BK-238:
+    octet: 238
+    datastore: BK238-SAS
+    gateway: 192.168.238.254
+    dns_servers1:
+        - '192.168.238.85'
+        - '192.168.18.85'
+        - '8.8.8.8'
+  BK-DEV:
+    octet: 238
+    datastore: BK238-SAS
+    gateway: 192.168.238.254
+    dns_servers1:
+        - '192.168.238.85'
+        - '192.168.18.85'
+        - '8.8.8.8'
+  B362SNA-base:
+    octet: 82
+    datastore: 362SNA-DS1
+    gateway: 192.168.82.254
+    dns_servers1:
+        - '4.2.2.2'
+        - '8.8.8.8'
+  HOME:
+    octet: 2
+    datastore: HOME-DS1
+    gateway: 192.168.2.253
+    dns_servers1:
+        - '4.2.2.2'
+        - '8.8.8.8'
+        

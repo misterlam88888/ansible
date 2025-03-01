@@ -2,9 +2,9 @@
   set_fact: 
     SN_OCTET: "{{ '18' if location == 'TX' 
         else '17' if location ==  'TX-DEV'
-        else '238' if location == 'BK238' 
+        else '238' if loca362SNA-basetion == 'BK238' 
         else '237' if location == 'BK-DEV' 
-        else '82' if location == '362SNA-base' 
+        else '82' if location == '' 
         else '2' if location == 'HOME' }}"
     deploy_vsphere_datastore: "{{ 'TX-DS1' if location == 'TX' or location == 'TX-DEV' 
         else 'BK238-SAS' if location == 'BK238' or location == 'BK-DEV' 
