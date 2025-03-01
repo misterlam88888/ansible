@@ -56,7 +56,7 @@ locations:
         - '4.2.2.2'
         - '8.8.8.8'
     vm_net: SNAbase-Internal
-    vm_template: Rocky9-master-SNAbase
+    vm_template: Rocky9-master-BK
     vm_dc: 362SNA-base
   HOME:
     description: HOME
@@ -68,5 +68,5 @@ locations:
         - '4.2.2.2'
         - '8.8.8.8'
     vm_net: HOME-Internal
-    vm_template: Rocky9-master-HOME
+    vm_template: Rocky9-master-BK
     vm_dc: HOME     
