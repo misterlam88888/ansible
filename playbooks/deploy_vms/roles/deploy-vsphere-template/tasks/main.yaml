@@ -21,46 +21,46 @@
       {{guest_gateway}}
 
       {{dns_servers}}
-      
+
       {{deploy_vsphere_datastore}}"
 
 #Deploy a VM from a template using Ansible 'vmware_guest' module
-# - name: Deploy VM from template
-#   vmware_guest:
-#     hostname: '{{ deploy_vsphere_host }}'
-#     username: '{{ deploy_vsphere_user }}'
-#     password: '{{ deploy_vsphere_password }}'
-#     validate_certs: no
-#     datacenter: '{{ deploy_vsphere_datacenter }}'
-#     # cluster: '{{ deploy_vsphere_cluster }}'
-#     #resource_pool: '{{ deploy_vsphere_resourcepool }}'
-#     folder: '{{ deploy_vsphere_folder }}'
-#     name: '{{ inventory_hostname }}'
-#     state: poweredon
-#     # guest_id: '{{ guest_id }}'
-#     annotation: "{{ guest_notes }}"
-#     datastore: '{{ deploy_vsphere_datastore }}'
-#     disk:
-#     # - size_gb: 50 
-#     #   type: thin
-#       datastore: '{{ deploy_vsphere_datastore }}'
-#     networks:
-#     - name: '{{ guest_network }}'
-#       ip: '{{ guest_custom_ip }}'
-#       netmask: '255.255.255.0'
-#       gateway: '{{ guest_gateway }}'
-#       # dns_servers:
-#       # - '{{ guest_dns_server }}'
-#       dns_servers: '{{ dns_servers }}'
-#     # hardware:
-#     #   memory_mb: '{{ guest_memory }}'
-#     #   num_cpus: '{{ guest_vcpu }}'
-#     customization:
-#       # dns_servers:
-#       # - '{{ guest_dns_server }}'
-#       dns_servers: '{{ dns_servers }}'
-#       domain : 'corp.fides.com'
-#       hostname: '{{ inventory_hostname }}'
-#     template: '{{ guest_template }}'
-#     wait_for_ip_address: no
-#   delegate_to: localhost
+- name: Deploy VM from template
+  vmware_guest:
+    hostname: '{{ deploy_vsphere_host }}'
+    username: '{{ deploy_vsphere_user }}'
+    password: '{{ deploy_vsphere_password }}'
+    validate_certs: no
+    datacenter: '{{ deploy_vsphere_datacenter }}'
+    # cluster: '{{ deploy_vsphere_cluster }}'
+    #resource_pool: '{{ deploy_vsphere_resourcepool }}'
+    folder: '{{ deploy_vsphere_folder }}'
+    name: '{{ inventory_hostname }}'
+    state: poweredon
+    # guest_id: '{{ guest_id }}'
+    annotation: "{{ guest_notes }}"
+    datastore: '{{ deploy_vsphere_datastore }}'
+    disk:
+    # - size_gb: 50 
+    #   type: thin
+      datastore: '{{ deploy_vsphere_datastore }}'
+    networks:
+    - name: '{{ guest_network }}'
+      ip: '{{ guest_custom_ip }}'
+      netmask: '255.255.255.0'
+      gateway: '{{ guest_gateway }}'
+      # dns_servers:
+      # - '{{ guest_dns_server }}'
+      dns_servers: '{{ dns_servers }}'
+    # hardware:
+    #   memory_mb: '{{ guest_memory }}'
+    #   num_cpus: '{{ guest_vcpu }}'
+    customization:
+      # dns_servers:
+      # - '{{ guest_dns_server }}'
+      dns_servers: '{{ dns_servers }}'
+      domain : 'corp.fides.com'
+      hostname: '{{ inventory_hostname }}'
+    template: '{{ guest_template }}'
+    wait_for_ip_address: no
+  delegate_to: localhost
