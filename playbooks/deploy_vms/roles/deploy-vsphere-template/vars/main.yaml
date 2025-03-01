@@ -8,6 +8,9 @@ locations:
         - '192.168.18.85'
         - '192.168.238.85'
         - '8.8.8.8'
+    vm_net: TX_Internal_Network
+    vm_template: Rocky9-master-TX
+    vm_dc: TX18
   TX-DEV:
     description: TEXAS DEV
     subnet_number: 17
@@ -17,6 +20,9 @@ locations:
         - '192.168.18.85'
         - '192.168.238.85'
         - '8.8.8.8'
+    vm_net: DevTX17
+    vm_template: Rocky9-master-TX
+    vm_dc: TX18
   BK238:
     description: Brooklyn
     subnet_number: 238
@@ -26,6 +32,9 @@ locations:
         - '192.168.238.85'
         - '192.168.18.85'
         - '8.8.8.8'
+    vm_net: BK238-Internal
+    vm_template: Rocky9-master-BK
+    vm_dc: BK238
   BK-DEV:
     description: Brooklyn DEV
     subnet_number: 237
@@ -35,6 +44,9 @@ locations:
         - '192.168.238.85'
         - '192.168.18.85'
         - '8.8.8.8'
+    vm_net: DevBK237
+    vm_template: Rocky9-master-BK
+    vm_dc: BK238
   362SNA-base:
     description: 362 basement
     subnet_number: 82
@@ -43,6 +55,9 @@ locations:
     dns_servers:
         - '4.2.2.2'
         - '8.8.8.8'
+    vm_net: SNAbase-Internal
+    vm_template: Rocky9-master-SNAbase
+    vm_dc: 362SNA-base
   HOME:
     description: HOME
     subnet_number: 2
@@ -52,4 +67,6 @@ locations:
         - '192.168.2.85'
         - '4.2.2.2'
         - '8.8.8.8'
-        
+    vm_net: HOME-Internal
+    vm_template: Rocky9-master-HOME
+    vm_dc: HOME     

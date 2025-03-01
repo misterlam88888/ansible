@@ -2,26 +2,29 @@
 - name: derive network and datastore from location
   set_fact:
     deploy_vsphere_datastore: "{{ locations[location]['datastore'] }}"
-    HOST_IP: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
-    GW_IP: "{{ locations[location]['gateway'] }}"
+    guest_custom_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
+    guest_gateway: "{{ locations[location]['gateway'] }}"
     dns_servers: "{{ locations[location]['dns_servers']  }}"
-
-
+    guest_network: "{{ locations[location]['vm_net']  }}"
+    deploy_vsphere_datacenter: "{{ locations[location]['vm_dc']  }}"
+    deploy_vsphere_folder: "{{locations[location]['vm_dc']}}/ansible-deply-{{ locations[location]['vm_dc']}}"
+    guest_template: "{{ locations[location]['vm_template']  }}"
 
 - name: debug print
-  # debug:
-  #   msg: '{{location}} - {{SN_OCTET}} - {{inventory_hostname}} - {{HOST_IP}} - {{GW_IP}} -
-  #    {{dns_servers1}} - {{deploy_vsphere_datastore}}'
-  # debug: APP_NAME: "{{ lookup('location', 'octet') | default(lookup('env', 'name'), true) | mandatory }}"
   debug:
-    msg: '{{location}} - {{inventory_hostname}} - {{HOST_IP}} - {{GW_IP}} -
-     {{dns_servers}} - {{deploy_vsphere_datastore}}'
+    msg: "{{location}}
 
+      {{inventory_hostname}}
 
+      {{guest_custom_ip}}
+      
+      {{guest_gateway}}
 
+      {{dns_servers}}
+      
+      {{deploy_vsphere_datastore}}"
 
-
-# Deploy a VM from a template using Ansible 'vmware_guest' module
+#Deploy a VM from a template using Ansible 'vmware_guest' module
 # - name: Deploy VM from template
 #   vmware_guest:
 #     hostname: '{{ deploy_vsphere_host }}'
@@ -29,31 +32,34 @@
 #     password: '{{ deploy_vsphere_password }}'
 #     validate_certs: no
 #     datacenter: '{{ deploy_vsphere_datacenter }}'
-#     cluster: '{{ deploy_vsphere_cluster }}'
+#     # cluster: '{{ deploy_vsphere_cluster }}'
 #     #resource_pool: '{{ deploy_vsphere_resourcepool }}'
 #     folder: '{{ deploy_vsphere_folder }}'
 #     name: '{{ inventory_hostname }}'
 #     state: poweredon
-#     guest_id: '{{ guest_id }}'
+#     # guest_id: '{{ guest_id }}'
 #     annotation: "{{ guest_notes }}"
+#     datastore: '{{ deploy_vsphere_datastore }}'
 #     disk:
-#     - size_gb: 50 
-#       type: thin
+#     # - size_gb: 50 
+#     #   type: thin
 #       datastore: '{{ deploy_vsphere_datastore }}'
 #     networks:
 #     - name: '{{ guest_network }}'
 #       ip: '{{ guest_custom_ip }}'
-#       netmask: '{{ guest_netmask }}'
+#       netmask: '255.255.255.0'
 #       gateway: '{{ guest_gateway }}'
-#       dns_servers:
-#       - '{{ guest_dns_server }}'
-#     hardware:
-#       memory_mb: '{{ guest_memory }}'
-#       num_cpus: '{{ guest_vcpu }}'
+#       # dns_servers:
+#       # - '{{ guest_dns_server }}'
+#       dns_servers: '{{ dns_servers }}'
+#     # hardware:
+#     #   memory_mb: '{{ guest_memory }}'
+#     #   num_cpus: '{{ guest_vcpu }}'
 #     customization:
-#       dns_servers:
-#       - '{{ guest_dns_server }}'
-#       domain : '{{ guest_domain_name }}'
+#       # dns_servers:
+#       # - '{{ guest_dns_server }}'
+#       dns_servers: '{{ dns_servers }}'
+#       domain : 'corp.fides.com'
 #       hostname: '{{ inventory_hostname }}'
 #     template: '{{ guest_template }}'
 #     wait_for_ip_address: no

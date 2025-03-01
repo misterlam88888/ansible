@@ -2,27 +2,27 @@
 # TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 VMs:
     hosts:
-        prod-k8s-master01-TX:
+        ansible-test-TX:
             location: 'TX'
-            guest_notes: 'Master #1'
-            octet: '56'
-        prod-k8s-master02-BK:
+            guest_notes: 'TEST TX VM'
+            octet: '121'
+        ansible-test-BK:
             location: 'BK238'
-            guest_notes: 'Master #2'
-            octet: '57'
-        prod-k8s-master03-base:
+            guest_notes: 'TEST BK VM'
+            octet: '121'
+        ansible-test-base:
             location: '362SNA-base'
-            guest_notes: 'Master #3'
-            octet: '58'
-        some_crap-TXDEV:
+            guest_notes: 'TEST basement VM'
+            octet: '121'
+        ansible-test-TXDEV:
             location: 'TX-DEV'
-            guest_notes: 'Master #4'
-            octet: '59'
-        some_crap2-BKDEV:
+            guest_notes: 'TEST TXDEV VM'
+            octet: '121'
+        ansible-test-BKDEV:
             location: 'BK-DEV'
-            guest_notes: 'Master #5'
-            octet: '60'
-        some_crap2-HOME:
-            location: 'HOME'
-            guest_notes: 'Master #5'
-            octet: '61'
+            guest_notes: 'TEST BKDEV VM'
+            octet: '121'
+        # some_crap2-HOME:
+        #     location: 'HOME'
+        #     guest_notes: 'Master #5'
+        #     octet: '61'
