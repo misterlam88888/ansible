@@ -7,7 +7,7 @@
     dns_servers: "{{ locations[location]['dns_servers']  }}"
     guest_network: "{{ locations[location]['vm_net']  }}"
     deploy_vsphere_datacenter: "{{ locations[location]['vm_dc']  }}"
-    deploy_vsphere_folder: "{{locations[location]['vm_dc']}}/ansible-deply-{{ locations[location]['vm_dc']}}"
+    deploy_vsphere_folder: "{{locations[location]['vm_dc']}}/ansible-deploy-{{ locations[location]['vm_dc']}}"
     guest_template: "{{ locations[location]['vm_template']  }}"
 
 - name: debug print
