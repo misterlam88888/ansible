@@ -1,0 +1,8 @@
+# Valid locations are:
+# TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
+VMs:
+    hosts:
+        ansible-test-TX2:
+            location: 'TX'
+            guest_notes: 'TEST TX VM2'
+            octet: '122'
