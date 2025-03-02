@@ -53,10 +53,11 @@ locations:
     datastore: 362SNA-DS1
     gateway: 192.168.82.254
     dns_servers:
+        - '192.168.238.85'
         - '4.2.2.2'
         - '8.8.8.8'
     vm_net: SNAbase-Internal
-    vm_template: Rocky9-master-BK
+    vm_template: Rocky9-master-362SNA-base
     vm_dc: 362SNA-base
   HOME:
     description: HOME
