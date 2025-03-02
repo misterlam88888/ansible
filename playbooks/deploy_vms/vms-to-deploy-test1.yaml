@@ -2,7 +2,7 @@
 # TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 VMs:
     hosts:
-        ansible-test-TX2:
+        ansible-test-TX23:
             location: 'TX'
-            guest_notes: 'TEST TX VM2'
+            guest_notes: 'TEST TX VM23'
             octet: '122'

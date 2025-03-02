@@ -59,9 +59,6 @@
       dns_servers: '{{ dns_servers }}'
       domain : 'corp.fides.com'
       hostname: '{{ inventory_hostname }}'
-      script_text: |
-        #!/bin/bash
-        rm -rf /lib/systemd/system/getty.target.wants/
     template: '{{ guest_template }}'
     wait_for_ip_address: no
   delegate_to: localhost
