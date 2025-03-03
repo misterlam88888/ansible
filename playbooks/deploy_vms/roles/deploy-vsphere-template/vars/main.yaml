@@ -10,6 +10,7 @@ locations:
         - '8.8.8.8'
     vm_net: TX_Internal_Network
     vm_template: Rocky9-master-TX
+    vm_template_location: TX
     vm_dc: TX18
   TX-DEV:
     description: TEXAS DEV
@@ -22,6 +23,7 @@ locations:
         - '8.8.8.8'
     vm_net: DevTX17
     vm_template: Rocky9-master-TX
+    vm_template_location: TX
     vm_dc: TX18
   BK238:
     description: Brooklyn
@@ -34,6 +36,7 @@ locations:
         - '8.8.8.8'
     vm_net: BK238-Internal
     vm_template: Rocky9-master-BK
+    vm_template_location: BK
     vm_dc: BK238
   BK-DEV:
     description: Brooklyn DEV
@@ -46,6 +49,7 @@ locations:
         - '8.8.8.8'
     vm_net: DevBK237
     vm_template: Rocky9-master-BK
+    vm_template_location: BK
     vm_dc: BK238
   362SNA-base:
     description: 362 basement
@@ -58,6 +62,7 @@ locations:
         - '8.8.8.8'
     vm_net: SNAbase-Internal
     vm_template: Rocky9-master-362SNA-base
+    vm_template_location: 362SNA-base
     vm_dc: 362SNA-base
   HOME:
     description: HOME
@@ -70,4 +75,13 @@ locations:
         - '8.8.8.8'
     vm_net: HOME-Internal
     vm_template: Rocky9-master-BK
+    vm_template_location: BK
     vm_dc: HOME     
+
+types:
+  LINUX:
+    vm_template_stub: Rocky9-master
+  WINPC:
+    vm_template_stub: Win2k19-master
+  WINSERVER:
+    vm_template_stub: Win11-master

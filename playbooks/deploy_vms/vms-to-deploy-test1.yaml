@@ -1,8 +1,11 @@
 # Valid locations are:
 # TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
+# Valid types are:
+# LINUX, WINPC, WINSERVER
 VMs:
     hosts:
         ansible-test-TX23:
+            type: LINUX
             location: 'TX'
             guest_notes: 'TEST TX VM23'
             octet: '122'
