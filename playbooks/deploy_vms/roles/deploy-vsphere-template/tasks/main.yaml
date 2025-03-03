@@ -8,8 +8,7 @@
     guest_network: "{{ locations[location]['vm_net']  }}"
     deploy_vsphere_datacenter: "{{ locations[location]['vm_dc']  }}"
     deploy_vsphere_folder: "{{locations[location]['vm_dc']}}/ansible-deploy-{{ locations[location]['vm_dc']}}"
-    guest_template: "{{ types[type]['vm_template_stub']-
-      locations[location]['vm_template_location']  }}"
+    guest_template: "{{ types[type]['vm_template_stub'] }}-{{ locations[location]['vm_template_location']  }}"
 
 - name: debug print
   debug:
