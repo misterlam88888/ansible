@@ -4,13 +4,13 @@
 # LINUX, WINPC, WINSERVER
 VMs:
     hosts:
-        ansible-test-TX23:
+        ansible-test-TX24x:
             type: LINUX
             location: 'TX'
             guest_notes: 'TEST TX VM122'
-            octet: '122'
-        ansible-testwin-BK:
+            octet: '123'
+        ansi-win-BK2:
             type: WINSERVER
             location: 'BK238'
             guest_notes: 'TEST WINBK123'
-            octet: '123'
+            octet: '125'

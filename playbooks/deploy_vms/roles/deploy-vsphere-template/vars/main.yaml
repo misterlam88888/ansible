@@ -82,6 +82,6 @@ types:
   LINUX:
     vm_template_stub: Rocky9-master
   WINPC:
-    vm_template_stub: Win2k19-master
-  WINSERVER:
     vm_template_stub: Win11-master
+  WINSERVER:
+    vm_template_stub: Win2k19-master
