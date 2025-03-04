@@ -7,5 +7,10 @@ VMs:
         ansible-test-TX23:
             type: LINUX
             location: 'TX'
-            guest_notes: 'TEST TX VM23'
+            guest_notes: 'TEST TX VM122'
             octet: '122'
+        ansible-testwin-BK:
+            type: WINSERVER
+            location: 'BK238'
+            guest_notes: 'TEST WINBK123'
+            octet: '123'
