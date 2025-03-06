@@ -16,6 +16,6 @@ VMs:
             octet: '82'
         ans-winrun-362SNA:
             type: WINSERVER
-            location: '362SNA-base,'
+            location: '362SNA-base'
             guest_notes: 'Windows Ansible Runner'
             octet: '82'
