@@ -4,17 +4,17 @@
 # LINUX, WINPC, WINSERVER
 VMs:
     hosts:
-        ans-winrun-BK238:
+        answrun-BK238:
             type: WINSERVER
             location: 'BK238'
             guest_notes: 'Windows Ansible Runner'
             octet: '82'
-        ans-winrun-TX:
+        answrun-TX:
             type: WINSERVER
             location: 'TX'
             guest_notes: 'Windows Ansible Runner'
             octet: '82'
-        ans-winrun-362SNA:
+        answrun-362SNA:
             type: WINSERVER
             location: '362SNA-base'
             guest_notes: 'Windows Ansible Runner'
