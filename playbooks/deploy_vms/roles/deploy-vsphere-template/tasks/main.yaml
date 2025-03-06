@@ -48,7 +48,7 @@
       hostname: '{{ inventory_hostname }}'
       domainadmin: 'ansibledeploy'
       domainadminpassword: 'ThisCrapPW'
-      joindomain: 'fidescorp'
+      joindomain: 'corp.fides.com'
     template: '{{ guest_template }}'
     wait_for_ip_address: no
   delegate_to: localhost
