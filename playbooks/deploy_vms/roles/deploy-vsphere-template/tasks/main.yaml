@@ -34,6 +34,8 @@
     state: poweredon
     annotation: "{{ guest_notes }}"
     datastore: '{{ deploy_vsphere_datastore }}'
+    cdrom:
+      type: "client"
     networks:
     - name: '{{ guest_network }}'
       ip: '{{ guest_custom_ip }}'

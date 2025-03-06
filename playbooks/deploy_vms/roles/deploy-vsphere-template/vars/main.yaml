@@ -58,8 +58,8 @@ locations:
     gateway: 192.168.82.254
     dns_servers:
         - '192.168.238.85'
-        - '4.2.2.2'
-        - '8.8.8.8'
+        - '192.168.2.85'
+        - '192.168.18.85'
     vm_net: SNAbase-Internal
     vm_template: Rocky9-master-362SNA-base
     vm_template_location: 362SNA-base
@@ -71,7 +71,7 @@ locations:
     gateway: 192.168.2.253
     dns_servers:
         - '192.168.2.85'
-        - '4.2.2.2'
+        - '192.168.238.85'
         - '8.8.8.8'
     vm_net: HOME-Internal
     vm_template: Rocky9-master-BK
