@@ -1,8 +1,0 @@
-hosts_to_deploy:
-  hosts:
-    answrun-BK238:
-      add_roles:
-        - 'RSAT'
-        - 'RSAT-Role-Tools'
-        - 'RSAT-DNS-Server'
-      
