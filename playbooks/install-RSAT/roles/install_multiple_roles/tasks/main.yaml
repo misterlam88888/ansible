@@ -1,0 +1,5 @@
+- name: "Install Role {{ add_roles }}"
+  hosts: hosts-to-deploy
+  ansible.windows.win_feature:
+    name: "{{ add_roles }}"
+    state: present
