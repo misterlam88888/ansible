@@ -5,6 +5,11 @@ hosts_to_deploy:
         - 'RSAT'
         - 'RSAT-Role-Tools'
         - 'RSAT-DNS-Server'
+    answrun-TX:
+      add_roles:
+        - 'RSAT'
+        - 'RSAT-Role-Tools'
+        - 'RSAT-DNS-Server'
   vars:
     ansible_user: 'ansiblesvc@corp.fides.com'
     ansible_connection: 'ssh'
