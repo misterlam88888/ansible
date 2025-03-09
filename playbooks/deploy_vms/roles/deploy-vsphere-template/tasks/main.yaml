@@ -46,7 +46,7 @@
       dns_servers: '{{ dns_servers }}'
       domain : 'corp.fides.com'
       hostname: '{{ inventory_hostname }}'
-      domainadmin: 'ansibledeploy'
+      domainadmin: 'ansiblesvc'
       domainadminpassword: 'ThisCrapPW'
       joindomain: 'corp.fides.com'
     template: '{{ guest_template }}'
