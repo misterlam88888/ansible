@@ -1,5 +1,5 @@
 - name: Install Roles on Windows
-  hosts: hosts-to-deply
+  hosts: hosts_to_deploy
   roles:
     - name: Install multiple roles
       role: install_multiple_roles 
