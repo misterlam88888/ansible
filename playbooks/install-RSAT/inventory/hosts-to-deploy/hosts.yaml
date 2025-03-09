@@ -1,6 +1,0 @@
-hosts:
-  answrun-BK238:
-    add_roles:
-      - 'RSAT'
-      - 'RSAT-Role-Tools'
-      
