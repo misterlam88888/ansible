@@ -1,0 +1,5 @@
+---
+- hosts: all
+  vars:
+    ansible_user: 'ansiblesvc@corp.fides.com'
+    ansible_password: 'ThisCrapPW'
