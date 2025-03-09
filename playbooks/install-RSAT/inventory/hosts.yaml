@@ -1,9 +1,6 @@
 hosts_to_deploy:
   hosts:
     answrun-BK238:
-      ansible_user: 'ansiblesvc@corp.fides.com'
-      ansible_connection: 'ssh'
-      ansible_shell_type: 'powershell'
       add_roles:
         - 'RSAT'
         - 'RSAT-Role-Tools'
