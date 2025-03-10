@@ -5,10 +5,10 @@
   hosts: all
   roles:
     - name: deploy-vsphere-template
-      hosts: all
-      gather_facts: false
       vars_files:
         - answerfile.yaml
+      hosts: all
+      gather_facts: false
       roles: 
         - deploy-vsphere-template
   
