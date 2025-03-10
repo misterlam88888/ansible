@@ -5,7 +5,7 @@
 # SCRATCH: use with "site-inv-win-runners-and-install-roles"
 hosts_to_deploy:
     hosts:
-        answrunBKtst3:
+        answrunBKtst4:
             type: WINSERVER
             location: 'BK238'
             guest_notes: 'Windows Ansible TestRunner'
@@ -14,3 +14,7 @@ hosts_to_deploy:
                 - 'RSAT'
                 - 'RSAT-Role-Tools'
                 - 'RSAT-DNS-Server'
+    vars:
+    ansible_user: 'ansiblesvc@corp.fides.com'
+    ansible_connection: 'ssh'
+    ansible_shell_type: 'powershell'
