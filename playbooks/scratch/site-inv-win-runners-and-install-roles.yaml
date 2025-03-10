@@ -3,10 +3,10 @@
 - name: Deploy Win PC and install roles
   gather_facts: false
   hosts: all
+  vars_files:
+    - answerfile.yaml
   roles:
     - name: deploy-vsphere-template
-      vars_files:
-        - answerfile.yaml
       hosts: all
       gather_facts: false
       roles: 
