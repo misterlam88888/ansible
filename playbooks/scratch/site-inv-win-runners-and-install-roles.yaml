@@ -1,0 +1,15 @@
+---
+- name: Deploy Win PC and install roles
+  roles:
+    - name: deploy VMs
+      hosts: all
+      gather_facts: false
+      vars_files:
+        - answerfile.yaml
+      role: deploy-vsphere-template
+  
+    - name: Install multiple roles
+      hosts: hosts_to_deploy
+      role: install_multiple_roles 
+      
+

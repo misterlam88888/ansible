@@ -1,0 +1,54 @@
+---
+- name: derive network and datastore from location
+  set_fact:
+    deploy_vsphere_datastore: "{{ locations[location]['datastore'] }}"
+    guest_custom_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
+    guest_gateway: "{{ locations[location]['gateway'] }}"
+    dns_servers: "{{ locations[location]['dns_servers']  }}"
+    guest_network: "{{ locations[location]['vm_net']  }}"
+    deploy_vsphere_datacenter: "{{ locations[location]['vm_dc']  }}"
+    deploy_vsphere_folder: "{{locations[location]['vm_dc']}}/ansible-deploy-{{ locations[location]['vm_dc']}}"
+    guest_template: "{{ types[type]['vm_template_stub'] }}-{{ locations[location]['vm_template_location']  }}"
+
+- name: debug print
+  debug:
+    msg: "{{location}}-
+      {{inventory_hostname}}-
+      {{guest_custom_ip}}-
+      {{guest_gateway}}-
+      {{dns_servers}}-
+      {{deploy_vsphere_datastore}}-
+      {{deploy_vsphere_folder}}-
+      {{guest_template}}"
+
+#Deploy a VM from a template using Ansible 'vmware_guest' module
+- name: Deploy VM from template
+  vmware_guest:
+    hostname: '{{ deploy_vsphere_host }}'
+    username: '{{ deploy_vsphere_user }}'
+    password: '{{ deploy_vsphere_password }}'
+    validate_certs: no
+    folder: 'vm'
+    datacenter: '{{ deploy_vsphere_datacenter }}'
+    name: '{{ inventory_hostname }}'
+    state: poweredon
+    annotation: "{{ guest_notes }}"
+    datastore: '{{ deploy_vsphere_datastore }}'
+    cdrom:
+      type: "client"
+    networks:
+    - name: '{{ guest_network }}'
+      ip: '{{ guest_custom_ip }}'
+      netmask: '255.255.255.0'
+      gateway: '{{ guest_gateway }}'
+      dns_servers: '{{ dns_servers }}'
+    customization:
+      dns_servers: '{{ dns_servers }}'
+      domain : 'corp.fides.com'
+      hostname: '{{ inventory_hostname }}'
+      domainadmin: 'ansiblesvc'
+      domainadminpassword: 'ThisCrapPW'
+      joindomain: 'corp.fides.com'
+    template: '{{ guest_template }}'
+    wait_for_ip_address: no
+  delegate_to: localhost

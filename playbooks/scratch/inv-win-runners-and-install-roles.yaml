@@ -1,0 +1,15 @@
+# Valid locations are:
+# TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
+# Valid types are:
+# LINUX, WINPC, WINSERVER
+hosts_to_deploy:
+    hosts:
+        answrun-BKtst:
+            type: WINSERVER
+            location: 'BK238'
+            guest_notes: 'Windows Ansible TestRunner'
+            octet: '91'
+            add_roles:
+                - 'RSAT'
+                - 'RSAT-Role-Tools'
+                - 'RSAT-DNS-Server'
