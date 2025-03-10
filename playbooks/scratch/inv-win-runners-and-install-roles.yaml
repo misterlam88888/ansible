@@ -5,7 +5,7 @@
 # SCRATCH: use with "site-inv-win-runners-and-install-roles"
 hosts_to_deploy:
     hosts:
-        answrun-BKtst:
+        answrunBKtst2:
             type: WINSERVER
             location: 'BK238'
             guest_notes: 'Windows Ansible TestRunner'

@@ -52,3 +52,8 @@
     template: '{{ guest_template }}'
     wait_for_ip_address: no
   delegate_to: localhost
+
+- name: Wait for system to become reachable over WinRM
+  ansible.builtin.wait_for_connection:
+    timeout: 900
+    when: type is match ("WIN.*")
