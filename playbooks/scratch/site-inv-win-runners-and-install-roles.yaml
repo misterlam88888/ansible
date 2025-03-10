@@ -1,6 +1,7 @@
 ---
 #SCRATCH: use with "inv-win-runners-and-install-roles"
 - name: Deploy Win PC and install roles
+  gather_facts: false
   hosts: all
   roles:
     - name: deploy VMs
@@ -10,6 +11,7 @@
       role: deploy-vsphere-template
   
     - name: Install multiple roles
+      gather_facts: true
       hosts: hosts_to_deploy
       role: install_multiple_roles 
       
