@@ -4,7 +4,7 @@
   gather_facts: false
   hosts: all
   roles:
-    - name: deploy VMs
+    - name: deploy-vsphere-template
       hosts: all
       gather_facts: false
       vars_files:
@@ -12,7 +12,7 @@
       roles: 
         - deploy-vsphere-template
   
-    - name: Install multiple roles
+    - name: install_multiple_roles 
       gather_facts: true
       hosts: hosts_to_deploy
       role: install_multiple_roles 
