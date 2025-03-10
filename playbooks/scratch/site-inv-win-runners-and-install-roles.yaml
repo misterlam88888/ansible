@@ -1,4 +1,5 @@
 ---
+#SCRATCH: use with "inv-win-runners-and-install-roles"
 - name: Deploy Win PC and install roles
   roles:
     - name: deploy VMs
