@@ -9,7 +9,6 @@ locations:
         - '192.168.238.85'
         - '8.8.8.8'
     vm_net: TX_Internal_Network
-    vm_template: Rocky9-master-TX
     vm_template_location: TX
     vm_dc: TX18
   TX-DEV:
@@ -22,7 +21,6 @@ locations:
         - '192.168.238.85'
         - '8.8.8.8'
     vm_net: DevTX17
-    vm_template: Rocky9-master-TX
     vm_template_location: TX
     vm_dc: TX18
   BK238:
@@ -35,7 +33,6 @@ locations:
         - '192.168.18.85'
         - '8.8.8.8'
     vm_net: BK238-Internal
-    vm_template: Rocky9-master-BK
     vm_template_location: BK
     vm_dc: BK238
   BK-DEV:
@@ -48,7 +45,6 @@ locations:
         - '192.168.18.85'
         - '8.8.8.8'
     vm_net: DevBK237
-    vm_template: Rocky9-master-BK
     vm_template_location: BK
     vm_dc: BK238
   362SNA-base:
@@ -61,7 +57,6 @@ locations:
         - '192.168.2.85'
         - '192.168.18.85'
     vm_net: SNAbase-Internal
-    vm_template: Rocky9-master-362SNA-base
     vm_template_location: 362SNA-base
     vm_dc: 362SNA-base
   HOME:
@@ -74,8 +69,7 @@ locations:
         - '192.168.238.85'
         - '8.8.8.8'
     vm_net: HOME-Internal
-    vm_template: Rocky9-master-BK
-    vm_template_location: BK
+    vm_template_location: HOME
     vm_dc: HOME     
 
 types:
