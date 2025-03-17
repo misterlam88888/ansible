@@ -1,0 +1,5 @@
+- name: Add a DNS record
+  roles:
+    - name: add-DNS-record
+      gather_facts: false
+      role: add-DNS-record
