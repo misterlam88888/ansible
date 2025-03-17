@@ -1,5 +1,4 @@
 - name: Run basic PowerShell script
-  hosts: answrun-BK238.corp.fides.com
   ansible.windows.win_powershell:
     script: |
       Add-DnsServerResourceRecordPtr -ComputerName 192.168.238.85 -ZoneName corp.fides.com -PtrDomainName 10.0.0.2 -Name HLTEST2
