@@ -1,5 +1,5 @@
 - name: Add user rights assignments
-  hosts: all
+  hosts: ans_win_runners
   gather_facts: false
   roles:
     - name: Set the user rights
