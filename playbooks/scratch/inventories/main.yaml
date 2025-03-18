@@ -1,27 +1,54 @@
-ans_win_runners:
+all:
   hosts:
-    - answrun-362SNA
-    - answrun-BK238
-    - answrun-HOME
-    - answrun-TX
+    answrun-362SNA:
+    answrun-BK238:
+    answrun-HOME:
+      type: WINSERVER
+      location: 'HOME'
+      guest_notes: 'Windows Ansible TestRunner'
+      octet: '82'
+    answrun-TX:
+
   vars:
-      ansible_user: 'ansiblesvc@corp.fides.com'
-      ansible_connection: 'ssh'
-      ansible_shell_type: 'powershell'
+    group_all_var: value
+  
+  children:   # key order does not matter, indentation does
+    other_group:
+      children:
+        group_x:
+          hosts:
+            test5   # Note that one machine will work without a colon
+        #group_x:
+        #   hosts:
+        #     test5  # But this won't
+        #     test7  #
+        group_y:
+          hosts:
+            test6:  # So always use a colon
+    windows:
+      hosts:
+        answrun-362SNA:
+        answrun-BK238:
+        answrun-HOME:
+        answrun-TX:
+      vars:
+        ansible_user: 'ansiblesvc@corp.fides.com'
+        ansible_connection: 'ssh'
+        ansible_shell_type: 'powershell'
+
+    ans_win_runners:
+      hosts:
+        answrun-362SNA:
+        answrun-BK238:
+        answrun-HOME:
+        answrun-TX:
+      vars:
+        add_roles:
+          - 'RSAT'
+          - 'RSAT-Role-Tools'
+          - 'RSAT-DNS-Server'
 
 
-hosts_to_deploy:
-  hosts:
-      answrun-HOME:
-          type: WINSERVER
-          location: 'HOME'
-          guest_notes: 'Windows Ansible TestRunner'
-          octet: '91'
-          add_roles:
-              - 'RSAT'
-              - 'RSAT-Role-Tools'
-              - 'RSAT-DNS-Server'
-  vars:
-      ansible_user: 'ansiblesvc@corp.fides.com'
-      ansible_connection: 'ssh'
-      ansible_shell_type: 'powershell'
+    hosts_to_deploy:
+      hosts:
+        answrun-HOME:
