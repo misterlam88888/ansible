@@ -1,0 +1,6 @@
+- name: Add user rights assignments
+  hosts: all
+  gather_facts: false
+  roles:
+    - name: Set the user rights
+      role: setuserrights

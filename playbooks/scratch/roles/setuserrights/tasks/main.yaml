@@ -1,0 +1,51 @@
+#Act as a part of the operating system.  SeTcbPrivilege
+#Adjust memory quotas.  SeIncreaseQuotaPrivilege
+#Create a token.  SeCreateTokenPrivilege
+#Log on as a service.  SeServiceLogonRight
+#Replace a process level token.  SeAssignPrimaryTokenPrivilege
+
+- name: Add account to Act as a part of the operating system
+  ansible.windows.win_user_right:
+    name: SeTcbPrivilege
+    users:
+      - '{{ item }}'
+    action: add
+  with_items:
+  - "{{ users_to_add }}"
+
+- name: Add account to Adjust memory quotas
+  ansible.windows.win_user_right:
+    name: SeIncreaseQuotaPrivilege
+    users:
+      - '{{ item }}'
+    action: add
+  with_items:
+  - "{{ users_to_add }}"
+
+- name: Add account to Create a token
+  ansible.windows.win_user_right:
+    name: SeCreateTokenPrivilege
+    users:
+      - '{{ item }}'
+    action: add
+  with_items:
+  - "{{ users_to_add }}"
+
+- name: Add account to Log on as a service
+  ansible.windows.win_user_right:
+    name: SeServiceLogonRight
+    users:
+      - '{{ item }}'
+    action: add
+  with_items:
+  - "{{ users_to_add }}"
+
+- name: Add account to Replace a process level token
+  ansible.windows.win_user_right:
+    name: SeAssignPrimaryTokenPrivilege
+    users:
+      - '{{ item }}'
+    action: add
+  with_items:
+  - "{{ users_to_add }}"
+

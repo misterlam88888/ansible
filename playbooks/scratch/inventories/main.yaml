@@ -1,0 +1,27 @@
+ans_win_runners:
+  hosts:
+    - answrun-362SNA
+    - answrun-BK238
+    - answrun-HOME
+    - answrun-TX
+  vars:
+      ansible_user: 'ansiblesvc@corp.fides.com'
+      ansible_connection: 'ssh'
+      ansible_shell_type: 'powershell'
+
+
+hosts_to_deploy:
+  hosts:
+      answrun-HOME:
+          type: WINSERVER
+          location: 'HOME'
+          guest_notes: 'Windows Ansible TestRunner'
+          octet: '91'
+          add_roles:
+              - 'RSAT'
+              - 'RSAT-Role-Tools'
+              - 'RSAT-DNS-Server'
+  vars:
+      ansible_user: 'ansiblesvc@corp.fides.com'
+      ansible_connection: 'ssh'
+      ansible_shell_type: 'powershell'
