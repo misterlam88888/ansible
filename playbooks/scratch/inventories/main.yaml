@@ -48,15 +48,15 @@ all:
           - 'RSAT-Role-Tools'
           - 'RSAT-DNS-Server'
         user_rights_assignment:
-          SeTcbPrivilege:
+          - SeTcbPrivilege: 
             - 'ansiblesvc@corp.fides.com'
-          SeIncreaseQuotaPrivilege:
+          - SeIncreaseQuotaPrivilege: 
             - 'ansiblesvc@corp.fides.com'
-          SeCreateTokenPrivilege:
+          - SeCreateTokenPrivilege:
             - 'ansiblesvc@corp.fides.com'
-          SeServiceLogonRight:
+          - SeServiceLogonRight:
             - 'ansiblesvc@corp.fides.com'
-          SeAssignPrimaryTokenPrivilege:
+          - SeAssignPrimaryTokenPrivilege:
             - 'ansiblesvc@corp.fides.com'
 
     hosts_to_deploy:
