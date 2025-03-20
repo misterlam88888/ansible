@@ -1,0 +1,11 @@
+- name: "Install Role"
+  ansible.windows.win_feature:
+    name: "{{ item }}"
+    state: present
+  with_items:
+    - "{{ add_roles }}"
+  register: win_feature
+
+- name: Reboot if installing any feature requires it
+  ansible.windows.win_reboot:
+  when: win_feature.results | selectattr ('reboot_required', 'match', 'True' ) | length > 0 

@@ -1,0 +1,11 @@
+- name: Run basic PowerShell script
+  ansible.windows.win_powershell:
+    script: |
+      Add-DnsServerResourceRecordA -ComputerName 192.168.238.85 -name HLTEST2 -ZoneName corp.fides.com -IPv4Address 10.0.0.2
+      Add-DnsServerResourceRecordPtr -ComputerName 192.168.238.85 -ZoneName 0.0.10.in-addr.arpa -Name "2" -PtrDomainName HLTEST2
+  register: data_struct
+
+- name: show stuff
+  debug:
+    msg: "{{ data_struct }}"
+

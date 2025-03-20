@@ -1,0 +1,12 @@
+#Act as a part of the operating system.  SeTcbPrivilege
+#Adjust memory quotas.  SeIncreaseQuotaPrivilege
+#Create a token.  SeCreateTokenPrivilege
+#Log on as a service.  SeServiceLogonRight
+#Replace a process level token.  SeAssignPrimaryTokenPrivilege
+
+- name: Add Users to Specified Roles
+  ansible.windows.win_user_right:
+    name: "{{ item.ura }}"
+    users: "{{ item.users }}"
+    action: add
+  with_items: "{{ user_rights_assignment }}"
