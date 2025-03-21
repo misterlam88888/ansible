@@ -1,21 +1,22 @@
 ---
-- hosts: hosts_to_deploy
 - name: Deploy the VM
+  hosts: hosts_to_deploy
   gather_facts: false
   roles:
     - deploy-vsphere-template
 
-- name: Wait for system to become reachable over WinRM (Windows)
-  ansible.builtin.wait_for_connection:
-    timeout: 1800
-  when: type is match ('^WIN')
+  tasks:
+    - name: Wait for system to become reachable over WinRM (Windows)
+      ansible.builtin.wait_for_connection:
+        timeout: 1800
+      when: type is match ('^WIN')
 
-- name: Setup DNS variables
-  set_fact:
-    new_hostname: "{{inventory_hostname}}"
-    new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
-    f_dns_zone: "corp.fides.com"
-    r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
+    - name: Setup DNS variables
+      set_fact:
+        new_hostname: "{{inventory_hostname}}"
+        new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
+        f_dns_zone: "corp.fides.com"
+        r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
 
 - name: Add DNS record (LINUX)
   hosts: dns_servers

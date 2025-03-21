@@ -73,3 +73,8 @@ all:
           location: 'HOME'
           guest_notes: 'Windows Ansible TestRunner'
           octet: '82'
+        deploy-test:
+          type: LINUX
+          location: 'BK238'
+          guest_notes: 'Windows Ansible TestRunner'
+          octet: '102'
