@@ -19,7 +19,12 @@ all:
         group_y:
           hosts:
             test6:  # So always use a colon
-    windows: #Wwindows needs the username/pw/method
+    dns_servers:
+      hosts:
+        bk238-fd-dc85.corp.fides.com:
+        TX-FD2-DC85.corp.fides.com:
+        UWS-FC-DC85.corp.fides.com:
+    windows: #Windows needs the username/pw/method
       hosts:
         answrun-362SNA:
         answrun-BK238:
