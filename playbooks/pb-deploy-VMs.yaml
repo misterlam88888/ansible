@@ -1,0 +1,5 @@
+---
+- hosts: hosts_to_deploy
+  gather_facts: false
+  roles:
+    - deploy-vsphere-template
