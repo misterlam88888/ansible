@@ -19,7 +19,7 @@ all:
         group_y:
           hosts:
             test6:  # So always use a colon
-    dns_servers:
+    dns_servers_infra:
       hosts:
         bk238-fd-dc85.corp.fides.com:
         TX-FD2-DC85.corp.fides.com:
@@ -37,9 +37,9 @@ all:
 
     ans_win_runners:
       hosts:
-        answrun-362SNA:
         answrun-BK238:
         answrun-HOME:
+        answrun-362SNA:
         answrun-TX:
       vars:
         add_roles:
@@ -68,11 +68,6 @@ all:
 # Valid locations are: TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 # Valid types are: LINUX, WINPC, WINSERVER
       hosts:
-        answrun-HOME:
-          type: WINSERVER
-          location: 'HOME'
-          guest_notes: 'Windows Ansible TestRunner'
-          octet: '82'
         deploy-test:
           type: LINUX
           location: 'BK238'

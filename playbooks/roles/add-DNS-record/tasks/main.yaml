@@ -1,10 +1,12 @@
 - name: Run basic PowerShell script
+  delegate_to: "{{groups['ans_win_runners'][0]}}"
+  run_once: true
   ansible.windows.win_powershell:
     script: |
       Add-DnsServerResourceRecordA -ComputerName {{item}} -name {{new_hostname}} -ZoneName {{f_dns_zone}} -IPv4Address {{new_dns_ip}}
       Add-DnsServerResourceRecordPtr -ComputerName {{item}} -ZoneName {{r_dns_zone}} -Name \"{{octet}}\" -PtrDomainName {{new_hostname}}
   register: data_struct
-  with_items: "{{dns_servers}}"
+  with_items: "{{dns_servers_to_update}}"
 
 - name: show stuff
   debug:
