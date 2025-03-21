@@ -30,6 +30,7 @@ all:
         answrun-BK238:
         answrun-HOME:
         answrun-TX:
+        deploy-test-win:  
       vars:
         ansible_user: 'ansiblesvc@corp.fides.com'
         ansible_connection: 'ssh'
@@ -68,8 +69,18 @@ all:
 # Valid locations are: TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 # Valid types are: LINUX, WINPC, WINSERVER
       hosts:
+        deploy-test-win:
+          type: WINSERVER
+          location: 'BK238'
+          guest_notes: 'Windows Ansible TestRunner WIN'
+          octet: '103'
         deploy-test:
           type: LINUX
           location: 'BK238'
           guest_notes: 'Windows Ansible TestRunner'
           octet: '102'
+        deploy-test2:
+          type: LINUX
+          location: 'BK238'
+          guest_notes: 'Windows Ansible TestRunner'
+          octet: '104'

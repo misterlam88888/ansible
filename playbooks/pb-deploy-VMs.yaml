@@ -12,7 +12,6 @@
       when: type is match ('^WIN')
 
     - name: Add DNS record (LINUX)
-      run_once: true
       gather_facts: false
       role: add-DNS-record
       vars:
@@ -21,5 +20,4 @@
         new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
         f_dns_zone: "corp.fides.com"
         r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
-      when: type is match ('^LINUX')
 
