@@ -84,3 +84,8 @@ all:
           location: 'BK238'
           guest_notes: 'Windows Ansible TestRunner'
           octet: '104'
+        test-win2:
+          type: WINSERVER
+          location: 'BK238'
+          guest_notes: 'Windows Ansible TestRunner WIN2'
+          octet: '105'
