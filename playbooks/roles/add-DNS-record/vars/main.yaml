@@ -1,3 +1,0 @@
-#ansible_user: 'ansiblesvc@corp.fides.com'
-#ansible_connection: 'ssh'
-#ansible_shell_type: 'powershell'
