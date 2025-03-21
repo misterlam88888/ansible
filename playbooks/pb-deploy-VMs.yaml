@@ -1,25 +1,25 @@
 ---
-- name: Deploy the VM
+- name: Deploy the VM and add DNS for Linux
   hosts: hosts_to_deploy
   gather_facts: false
   roles:
-    - deploy-vsphere-template
+    - name: Deploy the VM
+      role: deploy-vsphere-template
 
-  tasks:
-    - name: Wait for system to become reachable over WinRM (Windows)
-      ansible.builtin.wait_for_connection:
-        timeout: 1800
+    - name: Wait for connection (Windows)
+      role: wait_for_connection
       when: type is match ('^WIN')
 
-    - name: Setup DNS variables
-      set_fact:
+    - name: Add DNS record (LINUX)
+      delegate_to: ans_win_runners
+      run_once: true
+      gather_facts: false
+      role: add-DNS-record
+      vars:
+        dns_servers: "{{hostvars['dns_servers'].keys}}"
         new_hostname: "{{inventory_hostname}}"
         new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
         f_dns_zone: "corp.fides.com"
         r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
+      when: type is match ('^LINUX')
 
-- name: Add DNS record (LINUX)
-  hosts: dns_servers
-  gather_facts: false
-  roles:
-    - add-DNS-record
