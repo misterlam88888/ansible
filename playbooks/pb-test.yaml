@@ -1,0 +1,8 @@
+---
+- name: test
+  hosts: hosts_to_deploy
+  gather_facts: false
+  tasks:
+  - name: test debug
+    debug:
+      msg: "{{ansible_user}}  {{ansible_connection}} {{ansible_shell_type}}"

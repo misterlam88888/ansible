@@ -10,11 +10,14 @@
   - name: Wait for connection (Windows)
     include_role: 
       role: wait_for_connection
-    when: type is match ('^WIN')
+    when: false 
+      #- "type is match ('^WIN')"
 
-- roles:
-  - name: Add DNS record (LINUX)
-    gather_facts: false
+- name: Add DNS records (LINUX)
+  gather_facts: false
+  hosts: hosts_to_deploy
+  roles:
+  - name: Add DNS record
     role: add-DNS-record
     vars:
       new_hostname: "{{inventory_hostname}}"
