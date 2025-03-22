@@ -1,0 +1,16 @@
+windows: #Windows needs the username/pw/method
+  vars:
+    ansible_user: 'ansiblesvc@corp.fides.com'
+    ansible_connection: 'ssh'
+    ansible_shell_type: 'powershell'
+
+  hosts:
+    answrun-362SNA:
+    answrun-BK238:
+    answrun-HOME:
+    answrun-TX:
+    deploy-test-win:
+    bk238-fd-dc85:
+    TX-FD2-DC85:
+    UWS-FC-DC85:
+

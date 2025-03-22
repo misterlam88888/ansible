@@ -1,0 +1,7 @@
+dns_servers_infra:
+  vars:
+
+  hosts:
+    bk238-fd-dc85:
+    TX-FD2-DC85:
+    UWS-FC-DC85:

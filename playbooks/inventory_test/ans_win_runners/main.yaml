@@ -1,0 +1,30 @@
+ans_win_runners:
+  vars:
+    add_roles:
+      - 'RSAT'
+      - 'RSAT-Role-Tools'
+      - 'RSAT-DNS-Server'
+    user_rights_assignment:
+      - ura: SeTcbPrivilege 
+        users:
+          - 'ansiblesvc@corp.fides.com'
+      - ura: SeIncreaseQuotaPrivilege
+        users: 
+          - 'ansiblesvc@corp.fides.com'
+          - 'fdadmin@corp.fides.com'
+      - ura: SeCreateTokenPrivilege 
+        users:
+          - 'ansiblesvc@corp.fides.com'
+      - ura: SeServiceLogonRight
+        users:
+          - 'ansiblesvc@corp.fides.com'
+      - ura: SeAssignPrimaryTokenPrivilege 
+        users:
+          - 'ansiblesvc@corp.fides.com'
+
+  hosts:
+    answrun-362SNA:
+    answrun-BK238:
+    answrun-HOME:
+    answrun-TX:
+    deploy-test-win:  

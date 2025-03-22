@@ -1,0 +1,17 @@
+linux:
+  vars:
+  
+  hosts:
+    BK238-ANSIBLE:
+    k8s-cpe-bk238:
+    k8s-cpe-bkdev:
+    k8s-cpe-tx:
+    k8s-cpe-txdev:
+    k8s-node1-bk238:
+    k8s-node2-bk238:
+    k8s-node2-bkdev:
+    k8s-node1-tx:
+    k8s-node2-tx:
+    k8s-node1-txdev:
+    k8s-cb-cpe-bk238:
+    k8s-cb-node1-bk238:
