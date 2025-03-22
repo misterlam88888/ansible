@@ -1,0 +1,8 @@
+kube_cpe:
+  vars:
+
+  hosts:
+    k8s-cpe-bk238:
+    k8s-cpe-bkdev:
+    k8s-cpe-tx:
+    k8s-cpe-txdev:

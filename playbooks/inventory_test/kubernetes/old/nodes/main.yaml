@@ -1,0 +1,11 @@
+kube_nodes:
+  vars:
+
+  hosts:
+    k8s-node1-bk238:
+    k8s-node2-bk238:
+    k8s-node2-bkdev:
+    k8s-node1-tx:
+    k8s-node2-tx:
+    k8s-node1-txdev:
+    

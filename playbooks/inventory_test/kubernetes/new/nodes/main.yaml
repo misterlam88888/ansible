@@ -1,0 +1,5 @@
+kube_nodes_cb:
+  vars:
+  
+  hosts:
+    k8s-cb-node1-bk238:
