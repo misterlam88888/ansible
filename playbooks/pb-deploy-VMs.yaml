@@ -10,8 +10,7 @@
   - name: Wait for connection (Windows)
     include_role: 
       role: wait_for_connection
-    when: false 
-      #- "type is match ('^WIN')"
+    when: "type is match ('^WIN')"
 
 - name: Add DNS records (LINUX)
   gather_facts: false
@@ -25,4 +24,5 @@
       new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
       f_dns_zone: "corp.fides.com"
       r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
+    when: "type is match ('^LINUX')"
 
