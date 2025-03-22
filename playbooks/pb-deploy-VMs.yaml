@@ -8,12 +8,8 @@
       role: deploy-vsphere-template
 
     - name: Wait for connection (Windows)
-      role: wait_for_connection
+      include_role: wait_for_connection
       when: type is match ('^WIN')
-      vars:
-        ansible_user: 'ansiblesvc@corp.fides.com'
-        ansible_connection: 'ssh'
-        ansible_shell_type: 'powershell'
 
     - name: Add DNS record (LINUX)
       gather_facts: false
