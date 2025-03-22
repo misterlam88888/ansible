@@ -1,8 +1,0 @@
----
-- hosts: hosts_to_deploy
-  gather_facts: false
-  tasks:
-    - name:
-      debug:
-        msg: "{{item}} {{groups['ans_win_runners'][0]}}"
-      with_items: "{{groups['ans_win_runners']}}"
