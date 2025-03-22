@@ -3,14 +3,15 @@
   hosts: hosts_to_deploy
   gather_facts: false
 
-- name: Deploy the VM
-  include_role: 
-    name: deploy-vsphere-template
+- tasks:
+  - name: Deploy the VM
+    include_role: 
+      name: deploy-vsphere-template
 
-- name: Wait for connection (Windows)
-  include_role: 
-    role: wait_for_connection
-  when: type is match ('^WIN')
+  - name: Wait for connection (Windows)
+    include_role: 
+      role: wait_for_connection
+    when: type is match ('^WIN')
 
 - roles:
   - name: Add DNS record (LINUX)
