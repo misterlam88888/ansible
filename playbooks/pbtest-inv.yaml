@@ -1,0 +1,9 @@
+---
+- name: list groups in inventory
+  hosts: all
+  gather_facts: false
+  tasks:
+  - name: print hosts
+    debug:
+      msg: "{{hosts}}"
+  
