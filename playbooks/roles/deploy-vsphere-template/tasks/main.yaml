@@ -23,7 +23,7 @@
 
 #Deploy a VM from a template using Ansible 'vmware_guest' module
 - name: Deploy VM from template
-  vmware_guest:
+  community.vmware.vmware_guest:
     hostname: '{{ deploy_vsphere_host }}'
     username: '{{ deploy_vsphere_user }}'
     password: '{{ deploy_vsphere_password }}'
