@@ -7,6 +7,6 @@
   register: data_struct
   with_items: "{{dns_servers_to_update}}"
 
-- name: show stuff
-  debug:
-    msg: "{{ data_struct }}"
+#- name: show stuff
+#  debug:
+#    msg: "{{ data_struct }}"
