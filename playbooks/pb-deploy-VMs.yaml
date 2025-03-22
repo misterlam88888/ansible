@@ -2,8 +2,7 @@
 - name: Deploy the VM and add DNS for Linux
   hosts: hosts_to_deploy
   gather_facts: false
-
-- tasks:
+  tasks:
   - name: Deploy the VM
     include_role: 
       name: deploy-vsphere-template
