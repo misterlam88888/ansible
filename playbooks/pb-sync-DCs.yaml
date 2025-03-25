@@ -1,5 +1,6 @@
-- name: Install Roles on Windows
+- name: Replicate DCs
   hosts: all
+  gather_facts: false
   roles:
     - name: Force replication between DCs 
-      role: pb-sync-DCs
+      role: sync-DCs
