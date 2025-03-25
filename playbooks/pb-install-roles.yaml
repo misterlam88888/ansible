@@ -1,0 +1,5 @@
+- name: Install Roles on Windows
+  hosts: all
+  roles:
+    - name: Install Window Roles and Features
+      role: install_win_features 
