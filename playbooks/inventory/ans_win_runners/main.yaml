@@ -23,7 +23,7 @@ ans_win_runners:
           - 'ansiblesvc@corp.fides.com'
 
   hosts:
-    answrun-362SNA:
     answrun-BK238:
     answrun-HOME:
     answrun-TX:
+    answrun-362SNA:
