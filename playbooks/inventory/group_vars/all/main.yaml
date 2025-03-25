@@ -2,7 +2,7 @@ locations:
   TX:
     description: TEXAS
     subnet_number: 18
-    datastore: TX-DS1
+    datastore: TX-DS2
     gateway: 192.168.18.254
     dns_servers:
         - '192.168.18.85'
@@ -14,7 +14,7 @@ locations:
   TX-DEV:
     description: TEXAS DEV
     subnet_number: 17
-    datastore: TX-DS1
+    datastore: TX-DS2
     gateway: 192.168.17.254
     dns_servers:
         - '192.168.18.85'

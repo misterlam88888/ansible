@@ -1,5 +1,4 @@
 ---
-- name: Playbook - deploy VMs and add to DNS
 - name: Deploy the VM and add DNS
   hosts: hosts_to_deploy
   gather_facts: false
@@ -15,8 +14,9 @@
     # when: "type is match ('^LINUX')"
 
 - name: Force replication between DCs 
-  hosts: ans_win_runners
-  task:
+  hosts: answrun-BK238
+  tasks:
+  - name: Sync DCs - run at each site  
     include_role: 
       name: sync-DCs
 
