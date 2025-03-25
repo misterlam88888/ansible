@@ -1,0 +1,5 @@
+- name: Install Roles on Windows
+  hosts: all
+  roles:
+    - name: Force replication between DCs 
+      role: pb-sync-DCs
