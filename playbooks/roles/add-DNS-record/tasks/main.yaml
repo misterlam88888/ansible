@@ -1,4 +1,4 @@
-- name: Run basic PowerShell script
+- name: Run PowerShell script to update DNS
   delegate_to: "{{groups['ans_win_runners'][0]}}"
   ansible.windows.win_powershell:
     script: |
