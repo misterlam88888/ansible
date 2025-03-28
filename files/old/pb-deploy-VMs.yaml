@@ -1,0 +1,28 @@
+---
+- name: Deploy the VM and add DNS for Linux
+  hosts: hosts_to_deploy
+  gather_facts: false
+  tasks:
+  - name: Deploy the VM
+    include_role: 
+      name: deploy-vsphere-template
+
+  - name: Wait for connection (Windows)
+    include_role: 
+      role: wait_for_connection
+    when: "type is match ('^WIN')"
+
+- name: Add DNS records (LINUX)
+  gather_facts: false
+  hosts: hosts_to_deploy
+  roles:
+  - name: Add DNS record
+    role: add-DNS-record
+    vars:
+      new_hostname: "{{inventory_hostname}}"
+      dns_servers_to_update: "{{groups['dns_servers_infra']}}"
+      new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
+      f_dns_zone: "corp.fides.com"
+      r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
+    when: "type is match ('^LINUX')"
+
