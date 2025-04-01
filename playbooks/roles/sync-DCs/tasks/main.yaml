@@ -1,7 +1,7 @@
 - name: Run PowerShell script to Sync DCs
   ansible.windows.win_powershell:
     script: |
-      repadmin /syncall {{item}}
+      repadmin /syncall /APed {{item}}
   register: data_struct
     #with_items: ['bk238-fd-dc85','TX-FD2-DC85','UWS-FC-DC85']
   with_items: "{{groups['dns_servers_infra']}}"
