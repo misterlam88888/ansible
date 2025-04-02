@@ -21,14 +21,14 @@
     include_role: 
       name: deploy-vsphere-template
 
-- name: Wait for 5 mins for domain join etc (Windows)
+- name: Wait for 7 mins for domain join etc (Windows)
   hosts: hosts_to_deploy
   run_once: true
   gather_facts: false
   tasks:
-  - name: wait for 5 mins
+  - name: wait for 7 mins
     ansible.builtin.wait_for:
-      timeout: 300
+      timeout: 420
     delegate_to: localhost
     when: "type is match ('^WIN')"
 
