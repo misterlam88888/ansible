@@ -1,9 +1,9 @@
 ---
-- name: Deploy the VM and add DNS
+- name: Add DNS recod for Linux
   hosts: hosts_to_deploy
   gather_facts: false
   roles:
-  - name: Add DNS record
+  - name: Add DNS record Linux
     role: add-DNS-record
     vars:
       new_hostname: "{{inventory_hostname}}"
@@ -11,14 +11,18 @@
       new_dns_ip: "192.168.{{ locations[location]['subnet_number'] }}.{{octet}}"
       f_dns_zone: "corp.fides.com"
       r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
-    # when: "type is match ('^LINUX')"
+    when: "type is match ('^LINUX')"
 
-- name: Force replication between DCs 
+- name: Force replication between DCs Linux x2
   hosts: answrun-BK238
   tasks:
-  - name: Sync DCs - run at each site  
+  - name: Sync DCs - run at each site Linux 1
     include_role: 
       name: sync-DCs
+  - name: Sync DCs - run at each site Linux 2
+    include_role: 
+      name: sync-DCs
+  when: "type is match ('^LINUX')"
 
 - name: deploy the VMs and wait
   hosts: hosts_to_deploy
@@ -28,7 +32,19 @@
     include_role: 
       name: deploy-vsphere-template
 
-  - name: Wait for connection (Windows)
+- name: Force replication between DCs Win x2
+  hosts: answrun-BK238
+  tasks:
+  - name: Sync DCs - run at each site Win 1
     include_role: 
-      role: wait_for_connection
-    when: "type is match ('^WIN')"
+      name: sync-DCs
+  - name: Sync DCs - run at each site Win 2
+    include_role: 
+      name: sync-DCs
+  when: "type is match ('^WIN')"
+
+- name: Wait for connection (Windows)
+  hosts: hosts_to_deploy
+  include_role: 
+    role: wait_for_connection
+  when: "type is match ('^WIN')"
