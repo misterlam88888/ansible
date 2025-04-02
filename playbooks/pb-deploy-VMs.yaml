@@ -22,6 +22,7 @@
       name: deploy-vsphere-template
 
 - name: Wait for 5 mins for domain join etc (Windows)
+  hosts: hosts_to_deploy
   gather_facts: false
   tasks:
   - name: wait for 5 mins
