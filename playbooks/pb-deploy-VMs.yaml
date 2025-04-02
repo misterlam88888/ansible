@@ -13,18 +13,6 @@
       r_dns_zone: "{{ locations[location]['subnet_number'] }}.168.192.in-addr.arpa"
     when: "type is match ('^LINUX')"
 
-- name: Force replication between DCs Linux x2
-  hosts: answrun-BK238
-  tasks:
-  - name: Sync DCs - run at each site Linux 1
-    include_role: 
-      name: sync-DCs
-    when: "type is match ('^LINUX')"
-  - name: Sync DCs - run at each site Linux 2
-    include_role: 
-      name: sync-DCs
-    when: "type is match ('^LINUX')"
-
 - name: deploy the VMs and wait
   hosts: hosts_to_deploy
   gather_facts: false
@@ -33,17 +21,15 @@
     include_role: 
       name: deploy-vsphere-template
 
-- name: Force replication between DCs Win x2
+- name: Force replication between DCs post deploy
   hosts: answrun-BK238
   tasks:
-  - name: Sync DCs - run at each site Win 1
+  - name: Sync DCs - run at each site 1
     include_role: 
       name: sync-DCs
-    when: "type is match ('^WIN')"
-  - name: Sync DCs - run at each site Win 2
+  - name: Sync DCs - run at each site 2
     include_role: 
       name: sync-DCs
-    when: "type is match ('^WIN')"
 
 - name: Wait for connection (Windows)
   hosts: hosts_to_deploy
