@@ -17,8 +17,8 @@ hosts_to_deploy:
       location: 'BK238'
       guest_notes: 'Windows Ansible TestRunner'
       octet: '104'
-    dep-test-7w:
+    dep-test-8w:
       type: WINSERVER
       location: 'TX'
-      guest_notes: 'Windows Ansible TestRunner WINTX2'
-      octet: '55'
+      guest_notes: 'Windows Ansible TestRunner WINTX3'
+      octet: '56'

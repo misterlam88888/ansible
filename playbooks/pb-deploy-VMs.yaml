@@ -21,6 +21,15 @@
     include_role: 
       name: deploy-vsphere-template
 
+- name: Wait for 5 mins for domain join etc (Windows)
+  gather_facts: false
+  tasks:
+  - name: wait for 5 mins
+    ansible.builtin.wait_for:
+      timeout: 300
+    delegate_to: localhost
+    when: "type is match ('^WIN')"
+
 - name: Force replication between DCs post deploy
   hosts: answrun-BK238
   tasks:
@@ -33,6 +42,7 @@
 
 - name: Wait for connection (Windows)
   hosts: hosts_to_deploy
+  gather_facts: false
   tasks:
   - name: Wait for Windows hosts to be ready
     include_role: 
