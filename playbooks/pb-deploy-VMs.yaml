@@ -23,6 +23,7 @@
 
 - name: Wait for 5 mins for domain join etc (Windows)
   hosts: hosts_to_deploy
+  run_once: true
   gather_facts: false
   tasks:
   - name: wait for 5 mins
