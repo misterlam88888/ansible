@@ -47,6 +47,8 @@
 
 - name: Wait for connection (Windows)
   hosts: hosts_to_deploy
-  include_role: 
-    role: wait_for_connection
-  when: "type is match ('^WIN')"
+  tasks:
+  - name: Wait for Windows hosts to be ready
+    include_role: 
+      role: wait_for_connection
+    when: "type is match ('^WIN')"
