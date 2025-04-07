@@ -22,8 +22,8 @@ hosts_to_deploy:
     #   location: 'TX'
     #   guest_notes: 'Windows Ansible TestRunner WINTX3'
     #   octet: '56'
-    dep-tstsna1:
+    uws-fd-dc85:
       type: WINSERVER
-      location: '362SNA-base'
-      guest_notes: 'Windows Ansible TestRunner WINTX3'
-      octet: '56'
+      location: 'HOME'
+      guest_notes: 'Domain Controller - HOME'
+      octet: '85'
