@@ -65,8 +65,8 @@ locations:
     datastore: HOME-DS1
     gateway: 192.168.2.253
     dns_servers:
+        - '192.168.2.85'
         - '192.168.238.85'
-        - '192.168.18.85'
         - '8.8.8.8'
     vm_net: HOME-Internal
     vm_template_location: HOME
