@@ -34,12 +34,12 @@ hosts_to_deploy:
       octet: '245'
     k8s2-node1-bkdev:
       type: LINUX
-      location: 'BKdev'
+      location: 'BK-DEV'
       guest_notes: 'Kube2 node1 BKdev'
       octet: '243'
     k8s2-node1-txdev:
       type: LINUX
-      location: 'TX'
+      location: 'TX-DEV'
       guest_notes: 'Kube2 node1 TXdev'
       octet: '243'
     k8s2-node1-home:
