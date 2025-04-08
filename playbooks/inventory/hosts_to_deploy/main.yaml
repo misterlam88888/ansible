@@ -2,6 +2,57 @@ hosts_to_deploy:
 # Valid locations are: TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
 # Valid types are: LINUX, WINPC, WINSERVER
   hosts:
+    k8s2-cpe-bk238:
+      type: LINUX
+      location: 'BK238'
+      guest_notes: 'Kube2 CPE BK238'
+      octet: '242'
+    k8s2-node1-bk238:
+      type: LINUX
+      location: 'BK238'
+      guest_notes: 'Kube2 node1 BK238'
+      octet: '243'
+    k8s2-node2-bk238:
+      type: LINUX
+      location: 'BK238'
+      guest_notes: 'Kube2 node2 BK238'
+      octet: '245'
+    k8s2-cpe-tx:
+      type: LINUX
+      location: 'TX'
+      guest_notes: 'Kube2 CPE TX'
+      octet: '242'
+    k8s2-node1-tx:
+      type: LINUX
+      location: 'TX'
+      guest_notes: 'Kube2 node1 TX'
+      octet: '243'
+    k8s2-node2-tx:
+      type: LINUX
+      location: 'TX'
+      guest_notes: 'Kube2 node2 TX'
+      octet: '245'
+    k8s2-node1-bkdev:
+      type: LINUX
+      location: 'BKdev'
+      guest_notes: 'Kube2 node1 BKdev'
+      octet: '243'
+    k8s2-node1-txdev:
+      type: LINUX
+      location: 'TX'
+      guest_notes: 'Kube2 node1 TXdev'
+      octet: '243'
+    k8s2-node1-home:
+      type: LINUX
+      location: 'HOME'
+      guest_notes: 'Kube2 node1 HOME'
+      octet: '243'
+    k8s2-node1-362sna:
+      type: LINUX
+      location: '362SNA-base'
+      guest_notes: 'Kube2 node1 362SNA-base'
+      octet: '243'
+
     # deploy-test-win:
     #   type: WINSERVER
     #   location: 'BK238'
@@ -22,8 +73,8 @@ hosts_to_deploy:
     #   location: 'TX'
     #   guest_notes: 'Windows Ansible TestRunner WINTX3'
     #   octet: '56'
-    uws-fd-dc85:
-      type: WINSERVER
-      location: 'HOME'
-      guest_notes: 'Domain Controller - HOME'
-      octet: '85'
+    # uws-fd-dc85:
+    #   type: WINSERVER
+    #   location: 'HOME'
+    #   guest_notes: 'Domain Controller - HOME'
+    #   octet: '85'
