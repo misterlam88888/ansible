@@ -1,6 +1,7 @@
 kube_cpe:
   vars:
-
+    ansible_user: 'ansible_client'
+    
   hosts:
     k8s-cpe-bk238:
     k8s-cpe-bkdev:

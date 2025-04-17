@@ -1,6 +1,7 @@
 kube2_nodes:
   vars:
-  
+    ansible_user: 'ansible_client'
+    
   hosts:
     k8s2-node1-bk238:
     k8s2-node2-bk238:
