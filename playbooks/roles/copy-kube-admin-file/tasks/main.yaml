@@ -1,0 +1,17 @@
+---
+- name: Create a ~/.kube if it does not exist
+  ansible.builtin.file:
+    path: "/home/{{ item }}/.kube"
+    state: directory
+    mode: '0700'
+  with_items: "{{ kube_users }}"
+
+- name: copy admin file to ~/.kube/config
+  ansible.builtin.copy:
+    src: "{{ role_path }}/../files/config"
+    dest: "/home/{{ item }}/.kube/config"
+    owner: {{ item }}
+    group: {{ item }}
+    mode: '0600'
+  with_items: "{{ kube_users }}"
+    

@@ -1,5 +1,5 @@
-kube_cpe_cb:
+kube2_cpe:
   vars:
   
   hosts:
-    k8s-cb-cpe-bk238:
+    k8s2-cpe-bk238:

@@ -1,0 +1,8 @@
+- name: Copy the kube registry auth and user admin file
+  hosts: kube2_cpe:kube2_nodes
+  gather_facts: false
+  roles:
+  - name: Copy Kube Registry Auth File
+    role: copy-kube-reg-auth
+  - name: Copy Kubernetes Admin File
+    role: copy-kube-admin-file

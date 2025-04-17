@@ -1,0 +1,10 @@
+{
+    "auths": {
+            "docker-registry.harveylam.com": {
+                    "auth": "ZG9ja2VyX3JlZzpteWRvY2tlcnJlZ3Bhc3N3b3Jk"
+            }
+    },
+    "HttpHeaders": {
+            "User-Agent": "Docker-Client/19.03.12 (linux)"
+    }
+}

@@ -1,5 +1,12 @@
-kube_nodes_cb:
+kube2_nodes:
   vars:
   
   hosts:
-    k8s-cb-node1-bk238:
+    k8s2-node1-bk238:
+    k8s2-node2-bk238:
+    k8s2-node1-bkdev:
+    k8s2-node1-tx:
+    k8s2-node2-tx:
+    k8s2-node1-txdev:
+    k8s2-node1-home:
+    k8s2-node1-362sna:
