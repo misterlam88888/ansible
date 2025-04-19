@@ -4,14 +4,18 @@
     path: "/home/{{ item }}/.kube"
     state: directory
     mode: '0700'
+  become: true
+  become_user: root
   with_items: "{{ kube_users }}"
 
 - name: copy admin file to ~/.kube/config
   ansible.builtin.copy:
-    src: "{{ role_path }}/../files/config"
+    src: "{{ role_path }}/files/config"
     dest: "/home/{{ item }}/.kube/config"
     owner: "{{ item }}"
     group: "{{ item }}"
     mode: '0600'
+  become: true
+  become_user: root
   with_items: "{{ kube_users }}"
     
