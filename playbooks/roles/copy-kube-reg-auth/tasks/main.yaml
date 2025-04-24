@@ -1,7 +1,7 @@
 ---
 - name: copy registry auth file to /var/lib/kublet/config.json
   ansible.builtin.copy:
-    src: "{{ role_path }}/files/config.json"
+    src: "{{ role_path }}/files/{{reg_auth_file}}"
     dest: /var/lib/kubelet/config.json
     owner: root
     group: root

@@ -1,0 +1,7 @@
+#pass the file using -e (--extra-vars) "user_admin_file=config"
+- name: Copy the kube registry auth and user admin file
+  hosts: kube2_cpe:kube2_nodes
+  gather_facts: false
+  roles:
+  - name: Copy Kubernetes Admin File
+    role: copy-kube-admin-file

@@ -10,7 +10,7 @@
 
 - name: copy admin file to ~/.kube/config
   ansible.builtin.copy:
-    src: "{{ role_path }}/files/config"
+    src: "{{ role_path }}/files/{{ user_admin_file }}"
     dest: "/home/{{ item }}/.kube/config"
     owner: "{{ item }}"
     group: "{{ item }}"
