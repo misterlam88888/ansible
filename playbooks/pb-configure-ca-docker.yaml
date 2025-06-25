@@ -3,5 +3,12 @@
   hosts: all
   become: yes
   gather_facts: no
+  pre_tasks:
+    - name: Warn user about impending reboot and allow abort
+      pause:
+        prompt: |
+          WARNING: This playbook will reboot the target server(s)!
+          Press Ctrl+C and then 'a' to abort within 5 seconds, or wait to continue.
+        seconds: 5
   roles:
     - role: configure-ca-docker
