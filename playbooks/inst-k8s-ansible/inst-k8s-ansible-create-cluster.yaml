@@ -1,0 +1,9 @@
+#!/usr/bin/env ansible-playbook
+- name: Install and configure the kubernetes cluster on linux nodes
+  hosts: k8s_cluster_ctrl_plane_node
+  roles:
+    - name: Install and configure k8s cluster on control plane node using kubeadm    
+      role: install_and_configure_the_cluster
+      when: ( 'k8s_cluster_ctrl_plane_node' in group_names)
+
+########################### EOF ##########################################

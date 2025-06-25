@@ -1,0 +1,19 @@
+# ansible-playbook -i k8s2-node1-bkdev,[other nodes,...] reset-k8s-nodes.yaml
+
+---
+- name: Reset Kubernetes nodes
+  hosts: all
+  become: yes
+  tasks:
+    - name: Reset kubeadm
+      ansible.builtin.command: kubeadm reset --force
+      ignore_errors: yes
+
+    - name: Remove CNI network directory
+      ansible.builtin.file:
+        path: /etc/cni/net.d
+        state: absent
+
+    - name: Reboot the node
+      ansible.builtin.reboot:
+        reboot_timeout: 600

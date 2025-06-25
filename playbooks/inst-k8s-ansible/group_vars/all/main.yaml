@@ -1,0 +1,2 @@
+#- var_k8s_pod_network_cidr: "10.88.0.0/16"
+#- cpe_endpoint: "k8s2-cpe"
