@@ -1,0 +1,7 @@
+---
+- name: Run configure-ca-docker role to update CA trust and reboot
+  hosts: all
+  become: yes
+  gather_facts: no
+  roles:
+    - role: configure-ca-docker

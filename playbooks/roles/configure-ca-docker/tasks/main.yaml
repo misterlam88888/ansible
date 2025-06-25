@@ -1,0 +1,28 @@
+---
+- name: Copy all CA files to target server
+  copy:
+    src: "../files/"
+    dest: "/etc/pki/ca-trust/source/anchors/"
+    owner: root
+    group: root
+    mode: '0644'
+    remote_src: no
+  with_fileglob:
+    - "../files/*"
+
+- name: Update CA trust (1st run)
+  command: update-ca-trust
+
+- name: Extract CA trust (1st run)
+  command: update-ca-trust extract
+
+- name: Update CA trust (2nd run)
+  command: update-ca-trust
+
+- name: Extract CA trust (2nd run)
+  command: update-ca-trust extract
+
+- name: Reboot the target
+  reboot:
+
+
