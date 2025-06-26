@@ -1,0 +1,37 @@
+---
+# This role changes a VM's memory in vCenter. It can optionally shut down and restart the VM.
+- name: Shut down the VM if shutdown_before_change is true
+  community.vmware.vmware_guest_powerstate:
+    hostname: "{{ deploy_vsphere_host }}"
+    username: "{{ deploy_vsphere_user }}"
+    password: "{{ deploy_vsphere_password }}"
+    validate_certs: no
+    name: "{{ inventory_hostname }}"
+    state: poweredoff
+    force: yes
+  delegate_to: localhost
+  when: shutdown_before_change | default(false)
+
+- name: Change VM memory
+  community.vmware.vmware_guest:
+    hostname: "{{ deploy_vsphere_host }}"
+    username: "{{ deploy_vsphere_user }}"
+    password: "{{ deploy_vsphere_password }}"
+    validate_certs: no
+    name: "{{ inventory_hostname }}"
+    datacenter: "{{ vcenter_datacenter }}"
+    hardware:
+      memory_mb: "{{ new_memory_mb }}"
+      memory_hot_add_enabled: "{{ memory_hot_add_enabled | default(omit) }}"
+  delegate_to: localhost
+
+- name: Power on the VM if shutdown_before_change is true
+  community.vmware.vmware_guest_powerstate:
+    hostname: "{{ deploy_vsphere_host }}"
+    username: "{{ deploy_vsphere_user }}"
+    password: "{{ deploy_vsphere_password }}"
+    validate_certs: no
+    name: "{{ inventory_hostname }}"
+    state: poweredon
+  delegate_to: localhost
+  when: shutdown_before_change | default(false)
