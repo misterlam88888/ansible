@@ -1,0 +1,9 @@
+hosts_to_deploy: 
+# Valid locations are: TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
+# Valid types are: LINUX, WINPC, WINSERVER
+  hosts:
+    k8s2-nodetest-bk238:
+      type: LINUX
+      location: 'BK238'
+      guest_notes: 'Kubetest CPE BK238'
+      octet: '242'
