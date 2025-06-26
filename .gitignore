@@ -48,3 +48,7 @@ Thumbs.db
 *.mov
 *.wmv
 
+# Ignore any directory named inventory* but not the root inventory directory
+!/playbooks/inventory/
+/playbooks/inventory*
+
