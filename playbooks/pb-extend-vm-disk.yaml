@@ -1,0 +1,7 @@
+#pass the file using -e (--extra-vars) "user_admin_file=config reg_auth_file=config.json"
+- name: extend vm disk
+  hosts: all
+  gather_facts: false
+  roles:
+  - name: extend the disk in vmware 
+    role: extend-vm-disk
