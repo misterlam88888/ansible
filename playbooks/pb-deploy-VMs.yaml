@@ -1,3 +1,17 @@
+#usage:
+#ansible-playbook -i inventory -i inventory-scratch/hosts_to_deploy ./pb-deploy-VMs.yaml
+#format of the file in inventory-scratch/hosts_to_deploy/main.yaml:
+# hosts_to_deploy: 
+# # Valid locations are: TX, BK238, 362SNA-base, TX-DEV, BK-DEV, HOME
+# # Valid types are: LINUX, WINPC, WINSERVER
+#   hosts:
+#     k8s2-nodetest3-bk238:
+#       type: LINUX
+#       location: 'BK238'
+#       guest_notes: 'Kubetest3 CPE BK238'
+#       octet: '203'
+#       disk_size_gb: 100 #this argument is optional, if not defined it will default to values in inventory/global_vars
+
 ---
 - name: Add DNS recod for Linux
   hosts: hosts_to_deploy
