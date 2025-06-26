@@ -22,7 +22,7 @@
   
 - name: Display the first disk information
   debug:
-    var: vm_disk_info.guest_disk_facts['0']. #backing_datastore  # Access the first disk's datastore 
+    var: vm_disk_info.guest_disk_facts['0'] #backing_datastore  # Access the first disk's datastore 
 
 - name: Extend the first disk of a vCenter VM
   community.vmware.vmware_guest_disk:
