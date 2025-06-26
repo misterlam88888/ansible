@@ -1,9 +1,11 @@
 # ansible-playbook -i k8s2-nodetest-bk238,  -e "@inventory/group_vars/all/main.yaml"  -e "new_disk_size_gb=25" ./pb-extend-vm-disk.yaml
 
 ---
-- name: extend vm disk
+- name: extend vm disk and root FS
   hosts: all
   gather_facts: false
   roles:
   - name: extend the disk in vmware 
     role: extend-vm-disk
+  - name: expand the FS in Linux
+    role: extend-linux-lvm-root

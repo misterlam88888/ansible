@@ -1,0 +1,22 @@
+#this role resizes the partition, physical volume, logical volume, and filesystem for the root partition on a Linux system using LVM.
+#after a physical disk resize in vcenter
+---
+- name: Rescan SCSI bus for sda
+  command: echo 1 > /sys/block/sda/device/rescan
+  become: yes
+
+- name: Resize partition 3 to 100% using parted
+  command: bash -c "echo -e 'print\nFix\nresizepart 3 100%\nquit' | parted /dev/sda ---pretend-input-tty"
+  become: yes
+
+- name: Resize physical volume
+  command: pvresize /dev/sda3
+  become: yes
+
+- name: Resize logical volume
+  command: lvresize -r -l +100%FREE /dev/mapper/rl-root
+  become: yes
+
+- name: Grow XFS filesystem
+  command: xfs_growfs /dev/mapper/rl-root
+  become: yes
