@@ -21,6 +21,15 @@
       {{deploy_vsphere_folder}}-
       {{guest_template}}"
 
+- name: Set disk size based on type if not defined
+  set_fact:
+    disk_size_gb: >-
+      {{ disk_size_gb | default(
+        (default_disk_size_linux_gb if type == 'LINUX' else
+         (default_disk_size_windows_gb if type in ['WINSERVER', 'WINPC'] else 100))
+      ) }}
+  when: disk_size_gb is not defined
+
 #Deploy a VM from a template using Ansible 'vmware_guest' module
 - name: Deploy VM from template
   community.vmware.vmware_guest:
@@ -52,6 +61,7 @@
     template: '{{ guest_template }}'
     wait_for_ip_address: no
     disk:
-      - size_gb: "{{ disk_size_gb | default(omit) }}"
+      - size_gb: "{{ disk_size_gb }}"
   delegate_to: localhost
+
 

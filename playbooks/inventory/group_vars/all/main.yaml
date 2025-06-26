@@ -83,3 +83,5 @@ types:
 deploy_vsphere_host: '192.168.238.198'
 deploy_vsphere_user: 'administrator@vsphere.local'
 deploy_vsphere_password: 'clu5terfucK**69'
+default_disk_size_linux_gb: 40
+default_disk_size_windows_gb: 80
