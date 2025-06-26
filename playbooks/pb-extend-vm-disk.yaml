@@ -1,4 +1,5 @@
-# ansible-playbook -i inventory -i k8s2-nodetest-bk238, --limit k8s2-nodetest-bk238  -e "vm_name=k8s2-nodetest-bk238 new_disk_size_gb=25" ./pb-extend-vm-disk.yaml
+# ansible-playbook -i k8s2-nodetest-bk238,  -e "@inventory/group_vars/all/main.yaml"  -e "new_disk_size_gb=25" ./pb-extend-vm-disk.yaml
+
 ---
 - name: extend vm disk
   hosts: all
