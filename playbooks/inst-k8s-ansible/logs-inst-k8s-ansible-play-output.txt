@@ -1,0 +1,34 @@
+2025-06-25 20:38:15,571 p=276667 u=ansibleserver n=ansible | PLAY [Install and configure the kubernetes cluster on linux nodes] **************************************************************************************************
+2025-06-25 20:38:15,582 p=276667 u=ansibleserver n=ansible | TASK [Gathering Facts] **********************************************************************************************************************************************
+2025-06-25 20:38:17,461 p=276667 u=ansibleserver n=ansible | ok: [k8s2-cpe-bk238]
+2025-06-25 20:38:18,081 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host]
+2025-06-25 20:38:18,133 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Get latest version information of runc] *****************************************************************************************
+2025-06-25 20:38:18,972 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host]
+2025-06-25 20:38:18,991 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Notify the runc version to be installed] ****************************************************************************************
+2025-06-25 20:38:19,013 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host] => {
+    "msg": "Latest stable version to be installed of runc is v1.3.0"
+}
+2025-06-25 20:38:19,026 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Get latest version information of containerd] ***********************************************************************************
+2025-06-25 20:38:19,583 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host]
+2025-06-25 20:38:19,596 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Notify the containerd version to be installed] **********************************************************************************
+2025-06-25 20:38:19,623 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host] => {
+    "msg": "Latest stable version to be installed of containerd is v2.1.3"
+}
+2025-06-25 20:38:19,637 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Get latest version information of kubernetes] ***********************************************************************************
+2025-06-25 20:38:20,124 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host]
+2025-06-25 20:38:20,141 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Notify the kubernetes version to be installed] **********************************************************************************
+2025-06-25 20:38:20,160 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host] => {
+    "msg": "Latest stable version to be installed of kubernetes is v1.33.2"
+}
+2025-06-25 20:38:20,172 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Get latest version information of calico CNI] ***********************************************************************************
+2025-06-25 20:38:20,683 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host]
+2025-06-25 20:38:20,701 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Notify the calico CNI version to be installed] **********************************************************************************
+2025-06-25 20:38:20,723 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host] => {
+    "msg": "Latest stable version to be installed of calico CNI is v3.30.2"
+}
+2025-06-25 20:38:20,734 p=276667 u=ansibleserver n=ansible | TASK [fetch_latest_version_number : Set captured version information as global variables for all nodes] *************************************************************
+2025-06-25 20:38:20,774 p=276667 u=ansibleserver n=ansible | ok: [local-ansible-control-host]
+2025-06-25 20:38:20,791 p=276667 u=ansibleserver n=ansible | ok: [k8s2-cpe-bk238]
+2025-06-25 20:38:20,870 p=276667 u=ansibleserver n=ansible | PLAY RECAP **********************************************************************************************************************************************************
+2025-06-25 20:38:20,870 p=276667 u=ansibleserver n=ansible | k8s2-cpe-bk238             : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2025-06-25 20:38:20,870 p=276667 u=ansibleserver n=ansible | local-ansible-control-host : ok=10   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
