@@ -6,7 +6,7 @@
     timeout: 5
 
 - name: Rescan SCSI bus for sda
-  command: echo 1 > /sys/block/sda/device/rescan
+  command: bash -c "echo 1 > /sys/block/sda/device/rescan"
   become: yes
 
 - name: Wait 2 seconds after SCSI rescan
