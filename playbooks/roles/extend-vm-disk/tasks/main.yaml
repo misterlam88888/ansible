@@ -33,7 +33,8 @@
     datacenter: "{{ vcenter_datacenter }}"
     name: "{{ inventory_hostname }}"
     disk:
-      - unit_number: 0
+      - controller_number: 0
+        unit_number: 0  # Assuming you want to extend the first disk
         size_gb: "{{ new_disk_size_gb }}"
         state: present
     # Optionally, specify scsi_controller if needed
