@@ -50,5 +50,5 @@ Thumbs.db
 
 # Ignore any directory named inventory* but not the root inventory directory
 !/playbooks/inventory/
-/playbooks/inventory*
+/playbooks/inventory-*
 
