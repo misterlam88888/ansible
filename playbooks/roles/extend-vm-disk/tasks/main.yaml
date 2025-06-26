@@ -15,6 +15,7 @@
     username: "{{ deploy_vsphere_user }}"  # Replace with your vCenter username
     password: "{{ deploy_vsphere_password }}"  # Replace with your vCenter password
     validate_certs: no  # Set to yes in production environment
+    datacenter: "{{ vcenter_datacenter }}"
     name: "{{ inventory_hostname }}"  # Replace with the name of your VM
   delegate_to: localhost
   register: vm_disk_info
