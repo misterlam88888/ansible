@@ -12,5 +12,5 @@ windows: #Windows needs the username/pw/method
     deploy-test-win:
     bk238-fd-dc85:
     TX-FD2-DC85:
-    #UWS-FC-DC85:
+    UWS-FD-DC85:
 
