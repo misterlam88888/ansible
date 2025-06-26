@@ -6,4 +6,10 @@ hosts_to_deploy:
       type: LINUX
       location: 'BK238'
       guest_notes: 'Kubetest CPE BK238'
-      octet: '242'
+      octet: '201'
+    k8s2-nodetest2-bk238:
+      type: LINUX
+      location: 'BK238'
+      guest_notes: 'Kubetest CPE BK238'
+      octet: '202'
+      disk_size_gb: 80

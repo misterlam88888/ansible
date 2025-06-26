@@ -51,5 +51,7 @@
       joindomain: 'corp.fides.com'
     template: '{{ guest_template }}'
     wait_for_ip_address: no
+    disk:
+      - size_gb: "{{ disk_size_gb | default(omit) }}"
   delegate_to: localhost
 
