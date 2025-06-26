@@ -1,4 +1,5 @@
-#pass the file using -e (--extra-vars) "user_admin_file=config reg_auth_file=config.json"
+# ansible-playbook -i inventory -i k8s2-nodetest-bk238, --limit k8s2-nodetest-bk238  -e "vm_name=k8s2-nodetest-bk238 new_disk_size_gb=25" ./pb-extend-vm-disk.yaml
+---
 - name: extend vm disk
   hosts: all
   gather_facts: false
