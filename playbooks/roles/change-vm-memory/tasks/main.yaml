@@ -7,7 +7,7 @@
     password: "{{ deploy_vsphere_password }}"
     validate_certs: no
     name: "{{ inventory_hostname }}"
-    state: poweredoff
+    state: powered-off
     force: yes
   delegate_to: localhost
   when: shutdown_before_change | default(false)
@@ -32,6 +32,6 @@
     password: "{{ deploy_vsphere_password }}"
     validate_certs: no
     name: "{{ inventory_hostname }}"
-    state: poweredon
+    state: powered-on
   delegate_to: localhost
   when: shutdown_before_change | default(false)
