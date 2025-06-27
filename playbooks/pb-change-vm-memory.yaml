@@ -11,5 +11,10 @@
 - name: Change VM memory using change-vm-memory role
   hosts: all
   gather_facts: false
-  roles:
-    - role: change-vm-memory
+
+  roles:   
+    - name: locate the vcenter datacenter
+      role: locate-vm-datacenter
+    - name: change-vm-memory
+      role: change-vm-memory
+

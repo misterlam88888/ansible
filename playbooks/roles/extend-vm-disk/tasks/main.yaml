@@ -1,13 +1,4 @@
 ---
-- name: Derive vcenter_datacenter from inventory_hostname
-  set_fact:
-    vcenter_datacenter: >-
-      {% set name = inventory_hostname | lower %}
-      {% if 'bk238' in name or 'bkdev' in name %}BK238
-      {% elif 'home' in name %}HOME
-      {% elif 'tx' in name or 'txdev' in name %}TX18
-      {% else %}UNKNOWN_DC{% endif %}
-
 - name: Extend the first disk of a vCenter VM
   community.vmware.vmware_guest_disk:
     hostname: "{{ deploy_vsphere_host }}"

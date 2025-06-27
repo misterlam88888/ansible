@@ -6,6 +6,8 @@
   hosts: all
   gather_facts: false
   roles:
+  - name: locate the vcenter datacenter
+    role: locate-vm-datacenter
   - name: extend the disk in vmware 
     role: extend-vm-disk
   - name: expand the FS in Linux
