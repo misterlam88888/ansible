@@ -22,7 +22,7 @@
     datacenter: "{{ vcenter_datacenter }}"
     hardware:
       memory_mb: "{{ new_memory_mb }}"
-      memory_hot_add_enabled: "{{ memory_hot_add_enabled | default(omit) }}"
+      hotadd_memory: "{{ memory_hot_add_enabled | default(omit) }}"
   delegate_to: localhost
 
 - name: Power on the VM if shutdown_before_change is true
