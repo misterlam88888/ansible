@@ -1,0 +1,13 @@
+# Usage:
+# ansible-playbook -i <target_host>, -e "new_memory_mb=4096 shutdown_before_change=true memory_hot_add_enabled=true" ./pb-change-vm-memory.yaml
+#
+# Required variables:
+#   new_memory_mb: (int) The new memory size in MB
+#   shutdown_before_change: (bool, optional) Set true to shutdown and restart the VM for the change
+#   memory_hot_add_enabled: (bool, optional) Set true to enable hot-add memory if supported
+---
+- name: Change VM memory using change-vm-memory role
+  hosts: all
+  gather_facts: false
+  roles:
+    - role: change-vm-memory
