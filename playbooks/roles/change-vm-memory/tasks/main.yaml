@@ -7,7 +7,7 @@
     password: "{{ deploy_vsphere_password }}"
     validate_certs: no
     name: "{{ inventory_hostname }}"
-    state: shutdownguest 
+    state: shutdown-guest 
     state_change_timeout: 120
     force: yes
   delegate_to: localhost
