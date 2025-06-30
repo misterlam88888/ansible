@@ -1,3 +1,8 @@
+#Usage:
+#ansible-playbook pb-configure-ca-docker.yaml \
+# -e "ansible_user=ansible_client"  \
+# -i ./inventory/misc/hosts 
+# -i <your_host,>[<another_host>,]
 ---
 - name: Run configure-ca-docker role to update CA trust and reboot
   hosts: all
