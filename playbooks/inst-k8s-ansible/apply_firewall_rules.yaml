@@ -1,0 +1,15 @@
+#!/usr/bin/env ansible-playbook
+#
+# Example command to run this playbook:
+##     ansible-playbook apply_firewall_rules.yaml \
+##     -i k8s2-node2-bk238,[other node...,] 
+#
+
+- name: Install and configure the kubernetes cluster on linux nodes
+  hosts: all
+
+  roles:
+    - name: Apply firewalld rules if it is running
+      role: apply_rules_for_firewalld
+
+########################### EOF ##########################################
