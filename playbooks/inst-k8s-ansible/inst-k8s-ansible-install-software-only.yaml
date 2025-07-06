@@ -2,6 +2,7 @@
 #Usage: ansible-playbook \
 # inst-k8s-ansible-install-software-only.yaml \
 # -i ./inventory -i ./inventory-scratch \
+# -e "var_k8s_pod_network_cidr=a.b.c.d/e"
 # [-e "runc_version=x.y.z"] \
 # [-e "containerd_version=x.y.z"] \
 # [-e "k8s_version=x.y.z"] \
