@@ -9,6 +9,7 @@
 # [-e "cilium_version=x.y.z"] \
 # [-e "helm_version=x.y.z"] 
 # the versions are optional and do not need to be prefixed with "v"
+# note that calico, cilium and helm are not installed by this playbook
 
 - name: Install and configure the kubernetes cluster on linux nodes
   hosts: install_k8s_only
@@ -23,10 +24,10 @@
     - name: print software versions to install after override
       role: print_sw_versions
 
-    # - name: Prepare all the nodes for k8s cluster installation   
-    #   role: prepare_all_the_cluster_nodes 
+    - name: Prepare all the nodes for k8s cluster installation   
+      role: prepare_all_the_cluster_nodes 
 
-    # - name: Apply firewalld rules if it is running
-    #   role: apply_rules_for_firewalld
+    - name: Apply firewalld rules if it is running
+      role: apply_rules_for_firewalld
     
 ########################### EOF ##########################################

@@ -23,9 +23,18 @@
   delay: 5
   changed_when: false
 
+###Tasks to install Helm
+- name: Include tasks to install Helm
+  include_tasks: install_helm.yaml
+
 ###Tasks to apply Calico CNI manifest
 - name: Include tasks to apply Calico CNI manifest
   include_tasks: apply_calico_cni_manifest.yaml
+  when: CNI is not defined or CNI | lower == 'calico'
+
+- name: Include tasks to install Cilium CNI manifest
+  include_tasks: install_cilium.yaml
+  when: CNI | lower == 'cilium'
 
 ###Tasks to check Ready status of control-plane node
 - name: Wait for control-plane to get Ready
