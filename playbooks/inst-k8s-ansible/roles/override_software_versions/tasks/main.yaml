@@ -57,3 +57,8 @@
     var_cilium_latest_version: "v{{ var_cilium_latest_version if not var_cilium_latest_version.startswith('v') else var_cilium_latest_version[1:] }}"
   when: var_cilium_latest_version is defined and var_cilium_latest_version is string and not var_cilium_latest_version.startswith('v')
   run_once: true
+
+- name: reset "k8s_major_minor" variable
+  set_fact:
+    var_k8s_version_major_minor: "{{ var_k8s_latest_version | regex_replace('.[0-9]+$', '') }}"
+  run_once: true
