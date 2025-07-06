@@ -1,0 +1,47 @@
+- name: Gather the list of pods from all namespaces
+  command: kubectl get pods -A --no-headers 
+  register: var_list_of_all_pods
+  failed_when: false
+  changed_when: false
+  ignore_errors: true
+
+- name: Check if Cilium CNI manifest has been applied already
+  set_fact:
+    var_clilium_cni_manifest: "{{ 'applied_already' if (var_list_of_all_pods.stdout_lines | select('search', 'cilium') | list | length > 0) else 'not_yet_applied' }}"
+
+- name: Notify if CaCiliumlico CNI manifest has been applied already
+  debug:
+    msg: |-
+      Cilium CNI manifest has been applied already.
+  when: var_clilium_cni_manifest == 'applied_already'
+
+- name: Notify if Cilium CNI manifest has not been applied yet
+  debug:
+    msg: |-
+      Cilium CNI manifest has not been applied yet. Proceeding to apply.
+  when: var_clilium_cni_manifest == 'not_yet_applied'
+
+# - name: Applying latest calico CNI  ( {{ var_calico_latest_version }} ) manifest from GitHub 
+#   command: kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/{{ var_calico_latest_version }}/manifests/calico.yaml
+#   when: var_calico_cni_manifest == 'not_yet_applied'
+
+- name: Install cilium-cli using the latest release from GitHub
+  shell: |
+    curl -L --fail https://github.com/cilium/cilium-cli/releases/latest/download/cilium-linux-amd64.tar.gz -o /tmp/cilium.tar.gz
+    tar xzvf /tmp/cilium.tar.gz -C /tmp
+    install /tmp/cilium /usr/local/bin/
+  args:
+    creates: /usr/local/bin/cilium
+  become: true 
+
+- name: Remove leading 'v' from var_cilium_latest_version for use in URL
+  set_fact:
+    var_cilium_latest_version_no_v: "{{ var_cilium_latest_version[1:] if var_cilium_latest_version.startswith('v') else var_cilium_latest_version }}"
+  when: var_cilium_latest_version is defined
+
+- name: Install Cilium CNI using the specified version
+  command: >
+    kubectl apply -f https://raw.githubusercontent.com/cilium/cilium/{{ var_cilium_latest_version_no_v }}/install/kubernetes/manifest.cilium.io.yaml
+  when: var_clilium_cni_manifest == 'not_yet_applied'
+
+############################### EOF ###################################
