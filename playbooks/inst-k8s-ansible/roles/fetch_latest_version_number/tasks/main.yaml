@@ -92,6 +92,24 @@
   delegate_to: local-ansible-control-host
   run_once: true
 
+- name: Get latest version information of Helm
+  delegate_to: local-ansible-control-host
+  run_once: true
+  uri:
+    url: https://api.github.com/repos/helm/helm/releases/latest
+    method: GET
+    status_code: 200
+    return_content: true
+  register: var_helm_release
+  changed_when: false
+
+- name: Notify the Helm version to be installed
+  debug:
+    msg: |-
+      Latest stable version to be installed of Helm is {{ var_helm_release.json.tag_name }}
+  delegate_to: local-ansible-control-host
+  run_once: true
+
 - name: Set captured version information as global variables for all nodes
   set_fact:
     var_runc_latest_version: "{{ var_runc_release.json.tag_name }}"
@@ -100,6 +118,7 @@
     var_k8s_version_major_minor: "{{ var_k8s_release.json.tag_name | regex_replace('.[0-9]+$', '') }}"
     var_calico_latest_version: "{{ var_calico_release.json.tag_name }}"
     var_cilium_latest_version: "{{ var_cilium_release.json.tag_name }}"
+    var_helm_latest_version: "{{ var_helm_release.json.tag_name }}"
   run_once: true
 
 ################################## EOF ###############################

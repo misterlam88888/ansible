@@ -28,6 +28,12 @@
   when: cilium_version is defined
   run_once: true
 
+- name: Override helm version if helm_version is provided
+  set_fact:
+    var_helm_latest_version: "{{ helm_version }}"
+  when: helm_version is defined
+  run_once: true
+
 - name: Prefix var_runc_latest_version with 'v' if not already present
   set_fact:
     var_runc_latest_version: "v{{ var_runc_latest_version if not var_runc_latest_version.startswith('v') else var_runc_latest_version[1:] }}"
@@ -56,6 +62,12 @@
   set_fact:
     var_cilium_latest_version: "v{{ var_cilium_latest_version if not var_cilium_latest_version.startswith('v') else var_cilium_latest_version[1:] }}"
   when: var_cilium_latest_version is defined and var_cilium_latest_version is string and not var_cilium_latest_version.startswith('v')
+  run_once: true
+
+- name: Prefix var_helm_latest_version with 'v' if not already present
+  set_fact:
+    var_helm_latest_version: "v{{ var_helm_latest_version if not var_helm_latest_version.startswith('v') else var_helm_latest_version[1:] }}"
+  when: var_helm_latest_version is defined and var_helm_latest_version is string and not var_helm_latest_version.startswith('v')
   run_once: true
 
 - name: reset "k8s_major_minor" variable
