@@ -7,6 +7,8 @@
 # [-e "k8s_version=x.y.z"] \
 # [-e "calico_version=x.y.z"] \
 # [-e "cilium_version=x.y.z"] 
+# the versions are optional and do not need to be prefixed with "v"
+
 - name: Install and configure the kubernetes cluster on linux nodes
   hosts: install_k8s_only
 
