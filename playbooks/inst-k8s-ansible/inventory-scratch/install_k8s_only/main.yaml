@@ -1,0 +1,4 @@
+install_k8s_only:
+  hosts: 
+    k8s3-cpe-bk238:
+    k8s3-cpe-tx:

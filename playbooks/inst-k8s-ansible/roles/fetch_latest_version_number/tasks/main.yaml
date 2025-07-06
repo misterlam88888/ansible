@@ -74,6 +74,23 @@
   delegate_to: local-ansible-control-host
   run_once: true
 
+- name: Get latest version information of cilium CNI
+  delegate_to: local-ansible-control-host
+  run_once: true
+  uri:
+    url: https://api.github.com/repos/cilium/cilium/releases/latest
+    method: GET
+    status_code: 200
+    return_content: true
+  register: var_cilium_release
+  changed_when: false
+
+- name: Notify the cilium CNI version to be installed
+  debug:
+    msg: |-
+      Latest stable version to be installed of cilium CNI is {{ var_cilium_release.json.tag_name }}
+  delegate_to: local-ansible-control-host
+  run_once: true
 
 - name: Set captured version information as global variables for all nodes
   set_fact:
@@ -82,5 +99,16 @@
     var_k8s_latest_version: "{{ var_k8s_release.json.tag_name }}"
     var_k8s_version_major_minor: "{{ var_k8s_release.json.tag_name | regex_replace('.[0-9]+$', '') }}"
     var_calico_latest_version: "{{ var_calico_release.json.tag_name }}"
+    var_cilium_latest_version: "{{ var_cilium_release.json.tag_name }}"
+
+- name: Debug print all captured version variables
+  debug:
+    msg:
+      - "runc: {{ var_runc_latest_version }}"
+      - "containerd: {{ var_containerd_latest_version }}"
+      - "k8s: {{ var_k8s_latest_version }}"
+      - "k8s_major_minor: {{ var_k8s_version_major_minor }}"
+      - "calico: {{ var_calico_latest_version }}"
+      - "cilium: {{ var_cilium_latest_version }}"
 
 ################################## EOF ###############################

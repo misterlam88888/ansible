@@ -14,14 +14,16 @@
 #var_k8s_version_major_minor 1.32.3
 
   roles:
-    # - name: Fetch latest version of software components to be installed from GitHub API
-      # role: fetch_latest_version_number 
+    - name: Fetch latest version of software components to be installed from GitHub API
+      role: fetch_latest_version_number
 
+    # - name: set versions manually
+    #   when: "type is match ('^WIN')"
 
-    - name: Prepare all the nodes for k8s cluster installation   
-      role: prepare_all_the_cluster_nodes 
+    # - name: Prepare all the nodes for k8s cluster installation   
+    #   role: prepare_all_the_cluster_nodes 
 
-    - name: Apply firewalld rules if it is running
-      role: apply_rules_for_firewalld
+    # - name: Apply firewalld rules if it is running
+    #   role: apply_rules_for_firewalld
     
 ########################### EOF ##########################################
