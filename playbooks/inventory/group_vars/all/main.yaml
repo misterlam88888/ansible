@@ -23,6 +23,18 @@ locations:
     vm_net: DevTX17
     vm_template_location: TX
     vm_dc: TX18
+  TXDEV:
+    description: TEXAS DEV
+    subnet_number: 17
+    datastore: TX-DS2
+    gateway: 192.168.17.254
+    dns_servers:
+        - '192.168.18.85'
+        - '192.168.238.85'
+        - '8.8.8.8'
+    vm_net: DevTX17
+    vm_template_location: TX
+    vm_dc: TX18
   BK238:
     description: Brooklyn
     subnet_number: 238
@@ -36,6 +48,18 @@ locations:
     vm_template_location: BK
     vm_dc: BK238
   BK-DEV:
+    description: Brooklyn DEV
+    subnet_number: 237
+    datastore: BK238-SAS
+    gateway: 192.168.237.254
+    dns_servers:
+        - '192.168.238.85'
+        - '192.168.18.85'
+        - '8.8.8.8'
+    vm_net: DevBK237
+    vm_template_location: BK
+    vm_dc: BK238
+  BKDEV:
     description: Brooklyn DEV
     subnet_number: 237
     datastore: BK238-SAS
