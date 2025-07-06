@@ -16,13 +16,10 @@
     - name: Fetch latest version of software components to be installed from GitHub API
       role: fetch_latest_version_number
 
-    - name: print software versions
-      role: print_sw_versions
-
     - name: override software versions if defined
       role: override_software_versions
 
-    - name: print software versions after override
+    - name: print software versions to install after override
       role: print_sw_versions
 
     # - name: Prepare all the nodes for k8s cluster installation   
