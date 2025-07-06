@@ -101,14 +101,4 @@
     var_calico_latest_version: "{{ var_calico_release.json.tag_name }}"
     var_cilium_latest_version: "{{ var_cilium_release.json.tag_name }}"
 
-- name: Debug print all captured version variables
-  debug:
-    msg:
-      - "runc: {{ var_runc_latest_version }}"
-      - "containerd: {{ var_containerd_latest_version }}"
-      - "k8s: {{ var_k8s_latest_version }}"
-      - "k8s_major_minor: {{ var_k8s_version_major_minor }}"
-      - "calico: {{ var_calico_latest_version }}"
-      - "cilium: {{ var_cilium_latest_version }}"
-
 ################################## EOF ###############################

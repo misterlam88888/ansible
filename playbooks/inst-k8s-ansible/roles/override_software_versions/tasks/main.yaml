@@ -1,0 +1,24 @@
+- name: Override runc version if runc_version is provided
+  set_fact:
+    var_runc_latest_version: "{{ runc_version }}"
+  when: runc_version is defined
+
+- name: Override containerd version if containerd_version is provided
+  set_fact:
+    var_containerd_latest_version: "{{ containerd_version }}"
+  when: containerd_version is defined
+
+- name: Override k8s version if k8s_version is provided
+  set_fact:
+    var_k8s_latest_version: "{{ k8s_version }}"
+  when: k8s_version is defined
+
+- name: Override calico version if calico_version is provided
+  set_fact:
+    var_calico_latest_version: "{{ calico_version }}"
+  when: calico_version is defined
+
+- name: Override cilium version if cilium_version is provided
+  set_fact:
+    var_cilium_latest_version: "{{ cilium_version }}"
+  when: cilium_version is defined
