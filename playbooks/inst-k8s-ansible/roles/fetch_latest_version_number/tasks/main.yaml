@@ -100,5 +100,6 @@
     var_k8s_version_major_minor: "{{ var_k8s_release.json.tag_name | regex_replace('.[0-9]+$', '') }}"
     var_calico_latest_version: "{{ var_calico_release.json.tag_name }}"
     var_cilium_latest_version: "{{ var_cilium_release.json.tag_name }}"
+  run_once: true
 
 ################################## EOF ###############################

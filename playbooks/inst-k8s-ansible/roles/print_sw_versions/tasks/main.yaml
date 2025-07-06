@@ -7,3 +7,4 @@
       - "k8s_major_minor: {{ var_k8s_version_major_minor }}"
       - "calico: {{ var_calico_latest_version }}"
       - "cilium: {{ var_cilium_latest_version }}"
+  run_once: true
