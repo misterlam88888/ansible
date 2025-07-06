@@ -45,6 +45,18 @@
     - 51820/udp    # WireGuard port for Calico
     - 51821/udp    # Another WireGuard port for Calico
 
+- name: Allow cilium related ports in all nodes
+  become: true
+  ansible.posix.firewalld:
+    port: "{{ item }}"
+    zone: public
+    permanent: true
+    immediate: true
+    state: enabled
+  loop:
+    - 8472/udp     # VXLAN port
+    - 4240/tcp     # Cilium health checks
+
 - name: Allow IP-in-IP encapsulation for Calico (Protocol 4) in all nodes
   become: true
   ansible.posix.firewalld:
