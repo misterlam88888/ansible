@@ -21,7 +21,6 @@
       role: override_software_versions
 
     - name: print software versions after override
-      when: "type is match ('^WIN')"
       role: print_sw_versions
 
     # - name: Prepare all the nodes for k8s cluster installation   
