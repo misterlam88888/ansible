@@ -87,5 +87,26 @@
     permanent: true
     immediate: true
     state: enabled
+  when: var_k8s_pod_network_cidr is defined
 
+- name: Warn that default pod network CIDRs are being added to trusted zone
+  debug:
+    msg: |
+      WARNING: var_k8s_pod_network_cidr is not defined. Adding RFC 1918 CIDRs (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) to the trusted zone.
+  when: var_k8s_pod_network_cidr is not defined
+
+- name: Add default pod network CIDRs to trusted zone if var_k8s_pod_network_cidr is not defined
+  become: true
+  ansible.posix.firewalld:
+    source: "{{ item }}"
+    zone: trusted
+    permanent: true
+    immediate: true
+    state: enabled
+  loop:
+    - 10.0.0.0/8
+    - 172.16.0.0/12
+    - 192.168.0.0/16
+  when: var_k8s_pod_network_cidr is not defined
+  
 ############################ EOF ###########################
