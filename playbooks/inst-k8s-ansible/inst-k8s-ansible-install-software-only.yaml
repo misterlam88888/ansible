@@ -11,6 +11,16 @@
 # [-e "helm_version=x.y.z"] 
 # the versions are optional and do not need to be prefixed with "v"
 # note that calico, cilium and helm are not installed by this playbook
+# 
+#FILES:
+#./inventory-scratch/install-k8s-only.yaml
+# install_k8s_only:
+#  hosts:
+#    k8s3-cpe-bk238:
+#    k8s3-cpe-tx:
+#
+# CURRENT VERSIONS ON K8S2 cluster (11 July 2025):
+#  -e "runc_version=v1.2.6" -e "containerd_version=2.0.4" -e "k8s_version=1.32.3"
 
 - name: Install and configure the kubernetes cluster on linux nodes
   hosts: install_k8s_only
