@@ -7,10 +7,14 @@
 #
 # Example command to run this playbook:
 ##     ansible-playbook inst-k8s-ansible-join-worker.yaml \
-##     -i ./inventory/misc/hosts -i k8s2-node2-bk238,[other node to join...,] 
+##     -i ./inventory/misc/cpe-for-join -i k8s2-node2-bk238,[other node to join...,] 
 #
+#The CPE needs to be definte in the inventory file ./inventory/misc/cpe-for-join
 #PRE-REQUISITES:
 # 1. The control plane node should be already configured and running.
+# 2. The CPE needs to be definte in the inventory file ./inventory/misc/cpe-for-join/hosts like this:
+#        [k8s_cluster_ctrl_plane_node]
+#        k8s2-cpe-bk238
 
 - name: Install and configure k8s cluster on control plane node using kubeadm    
   # This will check the control node is ready then issue token for joining worker nodes
