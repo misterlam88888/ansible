@@ -2,6 +2,7 @@
 #
 # Example command to run this playbook:
 ##     ansible-playbook apply_firewall_rules.yaml \
+##     -e "var_k8s_pod_network_cidr=a.b.c.d/e" \
 ##     -i k8s2-node2-bk238,[other node...,] 
 #
 
