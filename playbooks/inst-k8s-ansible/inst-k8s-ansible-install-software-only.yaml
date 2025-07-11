@@ -13,7 +13,7 @@
 # note that calico, cilium and helm are not installed by this playbook
 # 
 #FILES:
-#./inventory-scratch/install-k8s-only.yaml
+#./inventory-scratch/install-k8s-only/main.yaml
 # install_k8s_only:
 #  hosts:
 #    k8s3-cpe-bk238:
