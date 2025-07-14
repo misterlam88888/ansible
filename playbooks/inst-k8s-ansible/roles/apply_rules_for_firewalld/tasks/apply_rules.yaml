@@ -1,3 +1,4 @@
+---
 - name: Allow Kubernetes related ports for control plane node
   become: true
   ansible.posix.firewalld:

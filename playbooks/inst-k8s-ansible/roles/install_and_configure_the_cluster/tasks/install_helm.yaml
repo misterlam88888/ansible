@@ -1,4 +1,4 @@
-############################### EOF ###################################
+---
 - name: Check if helm is already installed
   command: helm version --short
   register: helm_check
