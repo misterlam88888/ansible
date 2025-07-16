@@ -51,4 +51,4 @@ Thumbs.db
 # Ignore any directory named inventory* but not the root inventory directory
 !/playbooks/inventory/
 /playbooks/inventory-*
-
+/playbooks/inst-k8s-ansible/logs-inst-k8s-ansible-play-output.txt
