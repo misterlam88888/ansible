@@ -7,6 +7,7 @@
 # Example command to run this playbook:
 ##     ansible-playbook optional-install-metallb.yaml \
 ##     -i ./inventory/misc/cpe-for-join \
+##     -i ./inventory
 ##     -e "metallb_ips=192.168.168.201-192.168.168.255"
 #
 #The CPE needs to be defined in the inventory file ./inventory/misc/cpe-for-join
