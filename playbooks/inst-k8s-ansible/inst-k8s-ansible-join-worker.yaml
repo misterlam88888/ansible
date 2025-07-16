@@ -1,7 +1,4 @@
 #!/usr/bin/env ansible-playbook
-# specify host to install as 
-# -i <worker_node_hostname>,[<worker_node_hostname2>,...]\
-# -i ./inventory/misc/hosts.yaml
 #
 # Run the reset-k8s-nodes.yaml playbook first to reset the nodes
 #

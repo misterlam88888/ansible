@@ -1,11 +1,26 @@
 #!/usr/bin/env ansible-playbook
 ### Optional metallb installation for k8s cluster
 ### Run it if required only after the k8s cluster is Ready
+#
+# Run the reset-k8s-nodes.yaml playbook first to reset the nodes
+#
+# Example command to run this playbook:
+##     ansible-playbook optional-install-metallb.yaml \
+##     -i ./inventory/misc/cpe-for-join \
+##     -e "metallb_ips=192.168.168.201-192.168.168.255"
+#
+#The CPE needs to be defined in the inventory file ./inventory/misc/cpe-for-join
+#PRE-REQUISITES:
+# 1. The control plane node should be already configured and running.
+# 2. The CPE needs to be definte in the inventory file ./inventory/misc/cpe-for-join/hosts like this:
+#        [k8s_cluster_ctrl_plane_node]
+#        k8s2-cpe-bk238
+
 
 - name: Install and configure MetalLB for k8s cluster 
   hosts: k8s_cluster_ctrl_plane_node
   vars:
-    var_k8s_metallb_ip_pool_range: "192.168.168.201-192.168.168.255" # Change it as per your environment
+    var_k8s_metallb_ip_pool_range: "{{ metallb_ips }}" # Change it as per your environment
   roles:
     - role: install_and_configure_metallb 
 
