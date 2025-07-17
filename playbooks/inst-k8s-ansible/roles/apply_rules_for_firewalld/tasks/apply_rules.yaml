@@ -128,14 +128,14 @@
     - 192.168.0.0/16
   when: var_k8s_pod_network_cidr is not defined
 
-- name: Allow ICMP echo-request (ping) inbound
-  become: true
-  ansible.posix.firewalld:
-    icmp_block_inversion: no
-    icmp_type: echo-request
-    zone: public
-    permanent: true
-    immediate: true
-    state: enabled
+# - name: Allow ICMP echo-request (ping) inbound
+#   become: true
+#   ansible.posix.firewalld:
+#     icmp_block_inversion: no
+#     icmp_type: echo-request
+#     zone: public
+#     permanent: true
+#     immediate: true
+#     state: enabled
   
 ############################ EOF ###########################
