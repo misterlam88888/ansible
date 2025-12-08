@@ -1,6 +1,6 @@
 ---
 - name: Delete files in /tmp whose SHA1 checksum matches any in checksums file
-  hosts: all
+  hosts: localhost
   gather_facts: no
   vars:
     checksums_file: /home/ansibleserver/checksums.txt
