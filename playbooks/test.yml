@@ -3,7 +3,7 @@
   hosts: all
   gather_facts: no
   vars:
-    checksums_file: /home/hlam/checksums.txt
+    checksums_file: /home/ansible/checksums.txt
     target_directory: /tmp
   
   tasks:
