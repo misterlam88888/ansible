@@ -1,0 +1,44 @@
+---
+- name: Delete files in /tmp whose SHA1 checksum matches any in checksums file
+  hosts: all
+  gather_facts: no
+  vars:
+    checksums_file: /home/hlam/checksums.txt
+    target_directory: /tmp
+  
+  tasks:
+    - name: Read checksums from file
+      command: cat {{ checksums_file }}
+      register: checksums_content
+      changed_when: false
+      
+    - name: Parse checksums into a list
+      set_fact:
+        checksum_list: "{{ checksums_content.stdout_lines | map('trim') | select('match', '^[0-9a-fA-F]{40}$') | list }}"
+    
+    - name: Find all files in target directory
+      find:
+        paths: "{{ target_directory }}"
+        file_type: file
+        recurse: no
+      register: found_files
+
+    - name: Print list of files found
+      debug:
+        msg: "{{ found_files.files | map(attribute='path') | list }}"
+    
+    - name: Calculate SHA1 checksum for each file
+      stat:
+        path: "{{ item.path }}"
+        checksum_algorithm: sha1
+      loop: "{{ found_files.files }}"
+      register: file_stats
+      
+    # - name: Delete files with matching checksums
+    #   file:
+    #     path: "{{ item.stat.path }}"
+    #     state: absent
+    #   loop: "{{ file_stats.results }}"
+    #   when: item.stat.checksum in checksum_list
+    #   loop_control:
+    #     label: "{{ item.stat.path }}"
