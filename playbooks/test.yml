@@ -34,7 +34,12 @@
         get_checksum: yes
       loop: "{{ found_files.files }}"
       register: file_stats
-      
+    
+    - name: Print checksums of files found
+      debug:
+        msg: "{{ file_stats.results | map(attribute='stat.checksum') | list }}"
+
+        
     # - name: Delete files with matching checksums
     #   file:
     #     path: "{{ item.stat.path }}"
