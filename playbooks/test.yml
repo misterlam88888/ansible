@@ -4,7 +4,7 @@
   gather_facts: no
   vars:
     checksums_file: /home/ansibleserver/checksums.txt
-    target_directory: /tmp
+    target_directory: /etc
   
   tasks:
     - name: Read checksums from file
